@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jesseduffield/lazygit/master/schema/config.json
+
+gui:
+  scrollHeight: 20
+  showFileTree: false
+
+git:
+  diffRenderers:
+    - colorArg: always
+      command: delta --dark --paging=never

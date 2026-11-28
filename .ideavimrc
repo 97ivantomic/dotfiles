@@ -1,0 +1,122 @@
+" See ideavim action list: https://gist.github.com/zchee/9c78f91cc5ad771c1f5d
+" and Jetbrains option "ideavim: track action ids".
+
+" Plugins
+Plug 'justinmk/vim-sneak'
+Plug 'tpope/vim-surround'
+Plug 'tpope/vim-commentary'
+
+" Options
+let mapleader = " "
+
+set number
+set relativenumber
+set nocursorline
+
+set scrolloff=4
+set sidescrolloff=8
+
+set hlsearch
+set incsearch
+set ignorecase
+set smartcase
+set clipboard+=unnamed
+
+set visualbell
+set noerrorbells
+
+" Timeout applies to leader sequences too
+set timeoutlen=300
+
+" Editing
+imap jk <Esc>
+" <C-w> deletes the previous word; these add the macOS and Windows keys for it
+" inoremap <M-BS> <C-w>
+" inoremap <C-BS> <C-w>
+
+:map Y y$
+
+nnoremap <Esc> :nohlsearch<CR><Esc>
+
+nnoremap <C-s> :w<CR>
+inoremap <C-s> <Esc>:w<CR>
+
+nmap <A-j> <Action>(MoveLineDown)
+nmap <A-k> <Action>(MoveLineUp)
+imap <A-j> <Action>(MoveLineDown)
+imap <A-k> <Action>(MoveLineUp)
+xnoremap J :m '>+1<CR>gv=gv
+xnoremap K :m '<-2<CR>gv=gv
+
+" Windows
+nmap <C-h> <C-w>h
+nmap <C-j> <C-w>j
+nmap <C-k> <C-w>k
+nmap <C-l> <C-w>l
+
+nmap <leader>- <Action>(SplitHorizontally)
+nmap <leader>\| <Action>(SplitVertically)
+nmap <leader>wd <Action>(Unsplit)
+
+nmap <leader>uz <Action>(ToggleDistractionFreeMode)
+
+" Tabs
+" Jumps to editor tabs
+nmap <leader>1 1gt
+nmap <leader>2 2gt
+nmap <leader>3 3gt
+nmap <leader>4 4gt
+
+nmap H gT
+nmap L gt
+nmap [b gT
+nmap ]b gt
+
+nmap <leader>bb <C-^>
+nmap <leader>` <C-^>
+
+nmap <leader>bd <Action>(CloseContent)
+nmap <leader>bo <Action>(CloseAllEditorsButActive)
+
+" Search
+nmap <leader><space> <Action>(GotoFile)
+nmap <leader>ff <Action>(GotoFile)
+nmap <leader>fr <Action>(RecentFiles)
+nmap <leader>/ <Action>(FindInPath)
+nmap <leader>sg <Action>(FindInPath)
+nmap <leader>sr <Action>(ReplaceInPath)
+nmap <leader>ss <Action>(FileStructurePopup)
+nmap <leader>sS <Action>(GotoSymbol)
+nmap <C-p> <Action>(SearchEverywhere)
+
+nmap <leader>e <Action>(ActivateProjectToolWindow)
+
+" Code
+nmap gd <Action>(GotoDeclaration)
+nmap gr <Action>(FindUsages)
+nmap gI <Action>(GotoImplementation)
+nmap gy <Action>(GotoTypeDeclaration)
+nmap K <Action>(QuickJavaDoc)
+
+nmap <leader>cr <Action>(RenameElement)
+nmap <leader>cf <Action>(ReformatCode)
+xmap <leader>cf <Action>(ReformatCode)
+nmap <leader>ca <Action>(ShowIntentionActions)
+xmap <leader>ca <Action>(ShowIntentionActions)
+
+" Diagnostics
+nmap ]d <Action>(GotoNextError)
+nmap [d <Action>(GotoPreviousError)
+nmap <leader>cd <Action>(ShowErrorDescription)
+nmap <leader>xx <Action>(ActivateProblemsViewToolWindow)
+
+" Git
+nmap ]h <Action>(VcsShowNextChangeMarker)
+nmap [h <Action>(VcsShowPrevChangeMarker)
+nmap <leader>gb <Action>(Annotate)
+
+" Surround, with mini.surround's keys
+nmap gsa <Plug>YSurround
+xmap gsa <Plug>VSurround
+nmap gsd <Plug>DSurround
+nmap gsr <Plug>CSurround

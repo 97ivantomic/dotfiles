@@ -1,0 +1,74 @@
+[user]
+    email = ivantomic75@gmail.com
+    name = Ivan Tomić
+
+[core]
+    editor = nvim
+    pager = delta
+    filemode = false
+    autocrlf = false
+
+[alias]
+    co = checkout
+    sw = switch
+    pl = pull
+    b = switch -c
+    s = status
+    d = diff
+    ds = diff --staged
+
+    l = !~/Dev/dotfiles/bin/git-log-by-day
+    ll = log
+    lll = log -p
+    lg = log --graph --oneline --decorate --abbrev-commit
+    lga = log --graph --oneline --decorate --abbrev-commit --all
+
+    a = add
+    aa = add --all
+
+    dds = diff develop --stat
+    sh = "!f() { r=; for n in \"${@:-0}\"; do r=\"$r HEAD~$n\"; done; git show $r; }; f"
+    shs = "!f() { r=; for n in \"${@:-0}\"; do r=\"$r HEAD~$n\"; done; git show --stat $r; }; f"
+    rsd = reset --soft develop
+    rs = restore --staged .
+
+    c = commit -m wip
+    cc = commit -m
+    amend = commit --amend --no-edit
+    undo = "!f() { git reset --soft HEAD~${1:-1}; }; f"
+
+    p = push
+    pf = push --force-with-lease
+
+    ca = !git add --all && git commit -m wip
+    cap = !git add --all && git commit -m wip && git push
+
+    bd = "!f() { local b=\"${1:-@\\{-1\\}}\"; git checkout develop && git branch -D \"$b\"; }; f"
+    pd = "!f() { git push -d origin \"${1:-$(git branch --show-current)}\"; }; f"
+
+    ship = "!f() { git checkout \"$1\" && git merge develop && git push && git checkout -; }; f"
+
+[diff]
+    algorithm = histogram
+    colorMoved = default
+
+[merge]
+    conflictStyle = zdiff3
+
+[pull]
+    rebase = true
+
+[fetch]
+    prune = true
+
+[push]
+    autoSetupRemote = true
+
+[branch]
+    sort = -committerdate
+
+[interactive]
+    diffFilter = delta --color-only
+
+[delta]
+    navigate = true  # use n and N to move between diff sections

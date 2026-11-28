@@ -1,0 +1,134 @@
+{
+  "nunjucks/macro": {
+    "prefix": "macro",
+    "body": [
+      "{% macro ${1:name}(${2:params}) %}",
+      "  ${3:body}",
+      "{% endmacro %}"
+    ]
+  },
+  "nunjucks/import": {
+    "prefix": "import",
+    "body": [
+      "{% import \"${1:path}.njk\" as ${2:alias}${3: with context} %}"
+    ]
+  },
+  "nunjucks/extends": {
+    "prefix": "extends",
+    "body": [
+      "{% extends \"$1.njk\" %}"
+    ]
+  },
+  "nunjucks/include": {
+    "prefix": "include",
+    "body": [
+      "{% include \"$1.njk\" %}"
+    ]
+  },
+  "nunjucks/shortcode": {
+    "prefix": "short",
+    "body": [
+      "{% ${1:name} %}"
+    ]
+  },
+  "nunjucks/call": {
+    "prefix": "call",
+    "body": [
+      "{% call ${1:macro}(${2:params}) %}",
+      "  ${3:body}",
+      "{% endcall %}"
+    ]
+  },
+  "nunjucks/use": {
+    "prefix": "use",
+    "body": [
+      "{{ ${1:value} }}"
+    ]
+  },
+  "nunjucks/useMacro": {
+    "prefix": [
+      "usem",
+      "callm"
+    ],
+    "body": [
+      "{{ ${1:macro}(${2:params}) }}"
+    ]
+  },
+  "nunjucks/useMacroMultiline": {
+    "prefix": [
+      "usemm",
+      "callmm"
+    ],
+    "body": [
+      "{{ ${1:macro}(",
+      "  ${2:params}",
+      ") }}"
+    ]
+  },
+  "nunjucks/block": {
+    "prefix": "block",
+    "body": [
+      "{% block ${1:name} %}${2:body}{% endblock %}"
+    ]
+  },
+  "nunjucks/if": {
+    "prefix": "if",
+    "body": [
+      "{% if ${1:condition} %}${2:body}{% endif %}"
+    ]
+  },
+  "nunjucks/ifelse": {
+    "prefix": "ifelse",
+    "body": [
+      "{% if ${1:condition} %}",
+      "  ${2:body}",
+      "{% else %}",
+      "  ${3:else}",
+      "{% endif %}"
+    ]
+  },
+  "nunjucks/for": {
+    "prefix": "for",
+    "body": [
+      "{% for ${1:element} in ${2:container} %}",
+      "  ${3:body}",
+      "{% endfor %}"
+    ]
+  },
+  "nunjucks/forelse": {
+    "prefix": "forelse",
+    "body": [
+      "{% for ${1:element} in ${2:container} %}",
+      "  ${3:body}",
+      "{% else %}",
+      "  ${4:else}",
+      "{% endfor %}"
+    ]
+  },
+  "nunjucks/set": {
+    "prefix": "set",
+    "body": [
+      "{% set ${1:variable} = ${2:value} %}"
+    ]
+  },
+  "nunjucks/setMultiline": {
+    "prefix": "setm",
+    "body": [
+      "{% set ${1:variable} %}",
+      "  ${2:value}",
+      "{% endset %}"
+    ]
+  },
+  "nunjucks/setTernary": {
+    "prefix": "sett",
+    "body": [
+      "{% set ${1:variable} = (${2:first} if ${3:condition} else ${4:second}) %}"
+    ]
+  },
+  "nunjucks/comment": {
+    "prefix": "comment",
+    "body": [
+      "{# ${1:comment} #}"
+    ]
+  }
+}

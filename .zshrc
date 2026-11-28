@@ -1,0 +1,56 @@
+# nvm
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+# case-insensitive tab completion
+autoload -Uz compinit && compinit
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+
+# https://github.com/Aloxaf/fzf-tab
+source "$HOMEBREW_PREFIX/share/fzf-tab/fzf-tab.zsh"
+
+# git branch in prompt
+autoload -Uz vcs_info add-zsh-hook
+add-zsh-hook precmd vcs_info
+zstyle ':vcs_info:git:*' formats ' (%b)'
+setopt PROMPT_SUBST
+PROMPT='%F{green}%~%F{yellow}${vcs_info_msg_0_}%f %# '
+
+# cd by typing a directory name, e.g. `..`
+setopt AUTO_CD
+
+# history
+HISTSIZE=5000
+SAVEHIST=5000
+setopt INC_APPEND_HISTORY_TIME HIST_IGNORE_DUPS HIST_IGNORE_SPACE EXTENDED_HISTORY
+
+# https://github.com/junegunn/fzf
+source <(fzf --zsh)
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+
+# editor
+export VISUAL=nvim EDITOR=nvim
+
+# aliases
+alias vi="nvim"
+alias vim="nvim"
+
+alias l="eza -a --icons --group-directories-first"
+alias la="eza -la --git --icons --group-directories-first"
+alias lt="eza -T -L 2 -a --icons --git-ignore --ignore-glob=.git"
+alias -- -="cd -"
+
+alias g="git"
+alias gti="git"
+alias gl="git l"
+
+alias c="claude"
+alias ccon="claude --continue"
+alias cres="claude --resume"
+
+alias ap="ansible-playbook"
+
+# https://github.com/ajeetdsouza/zoxide
+eval "$(zoxide init zsh)"

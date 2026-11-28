@@ -1,0 +1,23 @@
+font-family = MonaspiceNe Nerd Font
+font-size = 14.52
+# font-size = 15.32
+# font-size = 16.13
+adjust-cell-height = 30%
+font-feature = ss01
+font-feature = ss02
+
+theme = light:TokyoNight Day Medium,dark:Catppuccin Mocha
+minimum-contrast = 1.5
+
+macos-titlebar-style = tabs
+window-width = 128
+window-height = 50
+window-padding-x = 12
+window-padding-color = extend
+window-padding-balance = true
+
+cursor-style-blink = false
+shell-integration-features = no-cursor
+macos-option-as-alt = left
+mouse-hide-while-typing = true
+
