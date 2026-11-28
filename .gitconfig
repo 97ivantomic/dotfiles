@@ -19,7 +19,7 @@
     b = branch
     sw = switch
     swc = switch -c
-    bd = "!f() { local b=\"${1:-@\\{-1\\}}\"; git switch develop && git branch -D \"$b\"; }; f"
+    bd = "!f() { [ -n \"$1\" ] || { echo \"usage: git bd <branch>\" >&2; return 1; }; git switch develop && git branch -D \"$1\"; }; f"
 
     # restore & reset
     r = restore
@@ -49,7 +49,7 @@
     pl = pull
     p = push
     pf = push --force-with-lease
-    pd = "!f() { git push -d origin \"${1:-$(git branch --show-current)}\"; }; f"
+    pd = "!f() { [ -n \"$1\" ] || { echo \"usage: git pd <branch>\" >&2; return 1; }; git push -d origin \"$1\"; }; f"
     ship = "!f() { git switch \"$1\" && git merge develop && git push && git switch -; }; f"
 
 [diff]
