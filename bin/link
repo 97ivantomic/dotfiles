@@ -1,0 +1,20 @@
+#!/bin/sh
+# Symlinks the configs into place, replacing existing links
+set -eu
+repo=$(cd "$(dirname "$0")/.." && pwd)
+
+link() {
+  mkdir -p "$(dirname "$2")"
+  ln -sfn "$repo/$1" "$2"
+}
+
+link .zshrc ~/.zshrc
+link .zprofile ~/.zprofile
+link .ideavimrc ~/.ideavimrc
+link .gitconfig ~/.gitconfig
+link nvim ~/.config/nvim
+link ghostty ~/.config/ghostty
+link lazygit/config.yml ~/Library/Application\ Support/lazygit/config.yml
+link claude/settings.json ~/.claude/settings.json
+link claude/statusline-command.sh ~/.claude/statusline-command.sh
+link claude/CLAUDE.md ~/.claude/CLAUDE.md
