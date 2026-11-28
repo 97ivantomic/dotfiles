@@ -9,44 +9,47 @@
     autocrlf = false
 
 [alias]
-    sw = switch
-    swc = switch -c
-    b = branch
-    r = restore
-    pl = pull
+    # status & diff
     s = status
     d = diff
     ds = diff --staged
+    dds = diff develop --stat
 
+    # branches
+    b = branch
+    sw = switch
+    swc = switch -c
+    bd = "!f() { local b=\"${1:-@\\{-1\\}}\"; git switch develop && git branch -D \"$b\"; }; f"
+
+    # restore & reset
+    r = restore
+    rs = restore --staged
+    rsd = reset --soft develop
+    undo = "!f() { git reset --soft HEAD~${1:-1}; }; f"
+
+    # log & show
     l = !~/Dev/dotfiles-private/bin/git-log-by-day
     ll = log
     lll = log -p
     lg = log --graph --oneline --decorate --abbrev-commit
     lga = log --graph --oneline --decorate --abbrev-commit --all
-
-    a = add
-    aa = add --all
-
-    dds = diff develop --stat
     sh = "!f() { r=; for n in \"${@:-0}\"; do r=\"$r HEAD~$n\"; done; git show $r; }; f"
     shs = "!f() { r=; for n in \"${@:-0}\"; do r=\"$r HEAD~$n\"; done; git show --stat $r; }; f"
-    rsd = reset --soft develop
-    rs = restore --staged
 
-    c = commit -m wip
+    # stage & commit
+    a = add
+    aa = add --all
     cc = commit -m
     amend = commit --amend --no-edit
-    undo = "!f() { git reset --soft HEAD~${1:-1}; }; f"
-
-    p = push
-    pf = push --force-with-lease
-
+    c = commit -m wip
     ca = !git add --all && git commit -m wip
     cap = !git add --all && git commit -m wip && git push
 
-    bd = "!f() { local b=\"${1:-@\\{-1\\}}\"; git switch develop && git branch -D \"$b\"; }; f"
+    # remote
+    pl = pull
+    p = push
+    pf = push --force-with-lease
     pd = "!f() { git push -d origin \"${1:-$(git branch --show-current)}\"; }; f"
-
     ship = "!f() { git switch \"$1\" && git merge develop && git push && git switch -; }; f"
 
 [diff]
