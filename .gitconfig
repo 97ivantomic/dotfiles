@@ -17,7 +17,7 @@
     d = diff
     ds = diff --staged
 
-    l = !~/Dev/dotfiles/bin/git-log-by-day
+    l = !~/Dev/dotfiles-private/bin/git-log-by-day
     ll = log
     lll = log -p
     lg = log --graph --oneline --decorate --abbrev-commit
