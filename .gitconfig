@@ -39,7 +39,7 @@
     # stage & commit
     a = add
     aa = add --all
-    cc = commit -m
+    cm = commit -m
     amend = commit --amend --no-edit
     c = commit -m wip
     ca = !git add --all && git commit -m wip
