@@ -11,6 +11,7 @@ link() {
 link .zshrc ~/.zshrc
 link .zprofile ~/.zprofile
 link .ideavimrc ~/.ideavimrc
+link .tmux.conf ~/.tmux.conf
 link .gitconfig ~/.gitconfig
 link nvim ~/.config/nvim
 link ghostty ~/.config/ghostty
