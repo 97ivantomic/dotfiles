@@ -28,7 +28,7 @@
     undo = "!f() { git reset --soft HEAD~${1:-1}; }; f"
 
     # log & show
-    l = !~/Dev/dotfiles-private/bin/git-log-by-day
+    l = !~/Dev/dotfiles-private/git/log-by-day
     ll = log
     lll = log -p
     lg = log --graph --oneline --decorate --abbrev-commit

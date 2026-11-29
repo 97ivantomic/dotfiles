@@ -12,7 +12,7 @@ link .zshrc ~/.zshrc
 link .zprofile ~/.zprofile
 link .ideavimrc ~/.ideavimrc
 link .tmux.conf ~/.tmux.conf
-link .gitconfig ~/.gitconfig
+link git/.gitconfig ~/.gitconfig
 link nvim ~/.config/nvim
 link ghostty ~/.config/ghostty
 link lazygit/config.yml ~/Library/Application\ Support/lazygit/config.yml
