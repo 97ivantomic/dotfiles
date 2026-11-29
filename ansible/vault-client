@@ -1,4 +1,4 @@
 #!/bin/sh
-# Ansible calls this as: ansible-vault-client --vault-id <label>
+# Ansible calls this as: vault-client --vault-id <label>
 label=${2:-default}
 exec security find-generic-password -a "$USER" -s "ansible-vault-$label" -w
