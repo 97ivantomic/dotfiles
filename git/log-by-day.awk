@@ -1,7 +1,21 @@
-# Groups log lines by day and aligns types and scopes within each day.
-# Expects tab-separated "date weekday day month", hash, decoration and subject.
+# Groups log records by day and aligns types and scopes within each day.
+# Expects RS-separated records of tab-separated "date weekday day month", hash, decoration, subject, author and body.
+# Prints author initials and body only when isLong is set, leaving initials out for userName.
 BEGIN {
+    RS = sprintf("%c", 30)
     n = 0
+    # awk may count bytes rather than characters; these bytes continue a UTF-8 character.
+    for (i = 128; i < 192; i++) {
+        continuationBytes = continuationBytes sprintf("%c", i)
+    }
+}
+
+{
+    sub(/\n+$/, "")
+}
+
+NF < 5 {
+    next
 }
 
 {
@@ -15,11 +29,13 @@ BEGIN {
         }
     }
     parseSubject($4)
-    starts[n] = dim $2 reset
+    hashes[n] = $2
     decorations[n] = $3
     types[n] = commitType
     scopes[n] = commitScope
     subjects[n] = commitText
+    authors[n] = isLong && $5 != userName ? initials($5) : ""
+    bodies[n] = isLong ? body() : ""
     n++
 }
 
@@ -27,7 +43,7 @@ END {
     flush()
 }
 
-function flush(    i, typeWidth, scopeWidth, type, scope) {
+function flush(    i, typeWidth, scopeWidth, authorWidth, prefix) {
     if (!n) {
         return
     }
@@ -38,18 +54,88 @@ function flush(    i, typeWidth, scopeWidth, type, scope) {
     printed = 1
     typeWidth = 0
     scopeWidth = 0
+    authorWidth = 0
     for (i = 0; i < n; i++) {
-        if (length(types[i]) > typeWidth) {
-            typeWidth = length(types[i])
-        }
-        if (length(scopes[i]) > scopeWidth) {
-            scopeWidth = length(scopes[i])
-        }
+        typeWidth = max(typeWidth, charCount(types[i]))
+        scopeWidth = max(scopeWidth, charCount(scopes[i]))
+        authorWidth = max(authorWidth, charCount(authors[i]))
     }
     for (i = 0; i < n; i++) {
-        type = typeWidth ? sprintf("%s%-*s%s  ", typeColor(types[i]), typeWidth, types[i], reset) : ""
-        scope = scopeWidth ? sprintf("%-*s  ", scopeWidth, scopes[i]) : ""
-        printf "%s %s%s%s%s\n", starts[i], type, scope, subjects[i], decorations[i]
+        prefix = dim hashes[i] reset " "
+        if (authorWidth) {
+            prefix = prefix dim pad(authors[i], authorWidth) reset "  "
+        }
+        if (typeWidth) {
+            prefix = prefix typeColor(types[i]) pad(types[i], typeWidth) reset "  "
+        }
+        if (scopeWidth) {
+            prefix = prefix pad(scopes[i], scopeWidth) "  "
+        }
+        print prefix subjects[i] decorations[i]
+        if (bodies[i] != "") {
+            printBody(bodies[i], visibleWidth(prefix))
+        }
     }
     n = 0
+}
+
+# Joins the fields from the body onwards, since a body may contain tabs.
+function body(    i, text) {
+    text = $6
+    for (i = 7; i <= NF; i++) {
+        text = text "\t" $i
+    }
+    sub(/^\n+/, "", text)
+    return text
+}
+
+function initials(name,    words, count, i, text) {
+    count = split(name, words, " ")
+    for (i = 1; i <= count; i++) {
+        text = text firstChar(words[i])
+    }
+    return text
+}
+
+function firstChar(word,    end) {
+    end = 1
+    while (end < length(word) && index(continuationBytes, substr(word, end + 1, 1))) {
+        end++
+    }
+    return substr(word, 1, end)
+}
+
+function max(a, b) {
+    return a > b ? a : b
+}
+
+# Pads by characters rather than bytes, which printf counts.
+function pad(text, width) {
+    return sprintf("%s%*s", text, width - charCount(text), "")
+}
+
+function visibleWidth(text) {
+    gsub(esc "\\[[0-9;]*m", "", text)
+    return charCount(text)
+}
+
+function charCount(text,    i, count) {
+    count = 0
+    for (i = 1; i <= length(text); i++) {
+        if (!index(continuationBytes, substr(text, i, 1))) {
+            count++
+        }
+    }
+    return count
+}
+
+function printBody(text, indent,    lines, count, i) {
+    count = split(text, lines, "\n")
+    for (i = 1; i <= count; i++) {
+        if (lines[i] == "") {
+            print ""
+            continue
+        }
+        printf "%*s%s%s%s\n", indent, "", dim, lines[i], reset
+    }
 }

@@ -1,7 +1,13 @@
 #!/bin/sh
 # Prints the commit log grouped by day, with conventional commit types and scopes in aligned columns; arguments go to git log.
+# --long as the first argument adds each commit's body and the initials of authors other than user.name.
 # Colours and pages only when writing to a terminal.
 dir=$(dirname "$0")
+isLong=0
+if [ "$1" = --long ]; then
+    isLong=1
+    shift
+fi
 # git runs aliases from the repository root; paths in arguments are relative to where the alias was called.
 cd "${GIT_PREFIX:-.}" || exit
 color=never
@@ -12,9 +18,11 @@ if [ -t 1 ]; then
     isColored=1
     pager='less -FRX'
 fi
+# Records start with an RS (0x1e) byte because bodies span several lines.
 git log --color="$color" --author-date-order \
     --date='format:%Y-%m-%d %A %d %B' \
-    --format='%ad%x09%h%x09%C(auto)%d%C(reset)%x09%s' "$@" |
-awk -F'\t' -v today="$(date +%F)" -v yesterday="$(date -v-1d +%F 2>/dev/null || date -d yesterday +%F)" -v isColored="$isColored" \
+    --format='%x1e%ad%x09%h%x09%C(auto)%d%C(reset)%x09%s%x09%an%x09%b' "$@" |
+awk -F'\t' -v today="$(date +%F)" -v yesterday="$(date -v-1d +%F 2>/dev/null || date -d yesterday +%F)" \
+    -v isColored="$isColored" -v isLong="$isLong" -v userName="$(git config user.name)" \
     -f "$dir/conventional-commits.awk" -f "$dir/log-by-day.awk" |
 $pager
