@@ -1,5 +1,5 @@
-# Groups log records by day and aligns types and scopes within each day.
-# Expects RS-separated records of tab-separated "date weekday day month", hash, decoration, subject, author and body.
+# Groups log records by day, or by conventional commit scope when isGroupedByScope is set, and aligns columns within each group.
+# Expects RS-separated records of tab-separated "date weekday day month abbreviated-month", hash, decoration, subject, author and body.
 # Prints author initials and body only when isLong is set, leaving initials out for userName.
 BEGIN {
     RS = sprintf("%c", 30)
@@ -19,18 +19,21 @@ NF < 5 {
 }
 
 {
+    parseSubject($4)
     split($1, date, " ")
-    if (date[1] != day) {
-        flush()
-        day = date[1]
-        header = (day == today ? "Today" : day == yesterday ? "Yesterday" : date[2]) ", " (date[3] + 0) " " date[4]
-        if (substr(day, 1, 4) != substr(today, 1, 4)) {
-            header = header " " substr(day, 1, 4)
+    if (!isGroupedByScope) {
+        if (date[1] != day) {
+            printDay()
+            day = date[1]
+            header = (day == today ? "Today" : day == yesterday ? "Yesterday" : date[2]) ", " (date[3] + 0) " " date[4]
+            if (substr(day, 1, 4) != substr(today, 1, 4)) {
+                header = header " " substr(day, 1, 4)
+            }
         }
     }
-    parseSubject($4)
     hashes[n] = $2
-    decorations[n] = $3
+    dates[n] = date[3] " " date[5] (substr(date[1], 1, 4) != substr(today, 1, 4) ? " " substr(date[1], 1, 4) : "")
+    decorations[n] = isGroupedByScope ? "" : $3
     types[n] = commitType
     scopes[n] = commitScope
     subjects[n] = commitText
@@ -40,28 +43,81 @@ NF < 5 {
 }
 
 END {
-    flush()
+    if (isGroupedByScope) {
+        printScopes()
+    } else {
+        printDay()
+    }
 }
 
-function flush(    i, typeWidth, scopeWidth, authorWidth, prefix) {
-    if (!n) {
+function printDay(    i) {
+    for (i = 0; i < n; i++) {
+        members[i] = i
+    }
+    printGroup(header, n)
+    n = 0
+}
+
+# Prints scopes alphabetically, then commits without a scope.
+function printScopes(    scopeNames, scopeCount, seen, g, i, count) {
+    scopeCount = 0
+    for (i = 0; i < n; i++) {
+        if (scopes[i] != "" && !(scopes[i] in seen)) {
+            seen[scopes[i]] = 1
+            scopeNames[++scopeCount] = scopes[i]
+        }
+    }
+    sortStrings(scopeNames, scopeCount)
+    scopeNames[++scopeCount] = ""
+    for (g = 1; g <= scopeCount; g++) {
+        count = 0
+        for (i = 0; i < n; i++) {
+            if (scopes[i] == scopeNames[g]) {
+                members[count++] = i
+            }
+        }
+        printGroup(scopeNames[g] == "" ? "(no scope)" : scopeNames[g], count)
+    }
+}
+
+function sortStrings(items, count,    i, j, item) {
+    for (i = 2; i <= count; i++) {
+        item = items[i]
+        for (j = i - 1; j >= 1 && items[j] > item; j--) {
+            items[j + 1] = items[j]
+        }
+        items[j + 1] = item
+    }
+}
+
+# Prints the commits listed in members; shows dates instead of hashes and leaves out scopes when grouped by scope.
+function printGroup(header, count,    k, i, dateWidth, typeWidth, scopeWidth, authorWidth, prefix) {
+    if (!count) {
         return
     }
     if (printed) {
         print ""
     }
-    print dim header reset
+    print isGroupedByScope ? header : dim header reset
     printed = 1
+    dateWidth = 0
     typeWidth = 0
     scopeWidth = 0
     authorWidth = 0
-    for (i = 0; i < n; i++) {
+    for (k = 0; k < count; k++) {
+        i = members[k]
+        if (isGroupedByScope) {
+            dateWidth = max(dateWidth, charCount(dates[i]))
+        }
         typeWidth = max(typeWidth, charCount(types[i]))
-        scopeWidth = max(scopeWidth, charCount(scopes[i]))
+        if (!isGroupedByScope) {
+            scopeWidth = max(scopeWidth, charCount(scopes[i]))
+        }
         authorWidth = max(authorWidth, charCount(authors[i]))
     }
-    for (i = 0; i < n; i++) {
-        prefix = dim hashes[i] reset " "
+    for (k = 0; k < count; k++) {
+        i = members[k]
+        prefix = isGroupedByScope ? "  " dim pad(dates[i], dateWidth) reset "  " : dim hashes[i] reset " "
         if (authorWidth) {
             prefix = prefix dim pad(authors[i], authorWidth) reset "  "
         }
@@ -76,7 +132,6 @@ function flush(    i, typeWidth, scopeWidth, authorWidth, prefix) {
             printBody(bodies[i], visibleWidth(prefix))
         }
     }
-    n = 0
 }
 
 # Joins the fields from the body onwards, since a body may contain tabs.

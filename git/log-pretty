@@ -1,13 +1,20 @@
 #!/bin/sh
 # Prints the commit log grouped by day, with conventional commit types and scopes in aligned columns; arguments go to git log.
-# --long as the first argument adds each commit's body and the initials of authors other than user.name.
+# Options before the git log arguments:
+#   --long      adds each commit's body and the initials of authors other than user.name
+#   --by-scope  groups by conventional commit scope instead of day
 # Colours and pages only when writing to a terminal.
 dir=$(dirname "$0")
 isLong=0
-if [ "$1" = --long ]; then
-    isLong=1
+isGroupedByScope=0
+while :; do
+    case "$1" in
+    --long) isLong=1 ;;
+    --by-scope) isGroupedByScope=1 ;;
+    *) break ;;
+    esac
     shift
-fi
+done
 # git runs aliases from the repository root; paths in arguments are relative to where the alias was called.
 cd "${GIT_PREFIX:-.}" || exit
 color=never
@@ -22,9 +29,9 @@ fi
 git -c color.decorate.HEAD=cyan -c color.decorate.branch=green -c color.decorate.remoteBranch=red \
     -c color.decorate.tag=yellow -c color.decorate.stash=magenta \
     log --color="$color" --author-date-order --decorate-refs-exclude='refs/remotes/*/HEAD' \
-    --date='format:%Y-%m-%d %A %d %B' \
+    --date='format:%Y-%m-%d %A %d %B %b' \
     --format='%x1e%ad%x09%h%x09%C(auto)%d%C(reset)%x09%s%x09%an%x09%b' "$@" |
 awk -F'\t' -v today="$(date +%F)" -v yesterday="$(date -v-1d +%F 2>/dev/null || date -d yesterday +%F)" \
-    -v isColored="$isColored" -v isLong="$isLong" -v userName="$(git config user.name)" \
-    -f "$dir/conventional-commits.awk" -f "$dir/log-by-day.awk" |
+    -v isColored="$isColored" -v isLong="$isLong" -v isGroupedByScope="$isGroupedByScope" -v userName="$(git config user.name)" \
+    -f "$dir/conventional-commits.awk" -f "$dir/log-pretty.awk" |
 $pager

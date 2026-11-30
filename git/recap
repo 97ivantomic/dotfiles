@@ -1,0 +1,43 @@
+#!/bin/sh
+# Prints commits grouped by conventional commit scope.
+# Usage: recap [count | <n>d | <n>w | ref | range] [-l | --long] [git log options]
+#   (none)  the last 7 days
+#   20      the last 20 commits
+#   7d, 2w  the last 7 days, 2 weeks
+#   main    commits since main
+#   a..b    that range
+dir=$(dirname "$0")
+long=
+for arg; do
+    shift
+    case "$arg" in
+    -l | --long) long=--long ;;
+    *) set -- "$@" "$arg" ;;
+    esac
+done
+case "$1" in
+'' | -*)
+    range=--since=7.days.ago
+    ;;
+[0-9] | [0-9][0-9] | [0-9][0-9][0-9])
+    range=-n$1
+    shift
+    ;;
+[0-9]d | [0-9][0-9]d | [0-9][0-9][0-9]d)
+    range=--since=${1%d}.days.ago
+    shift
+    ;;
+[0-9]w | [0-9][0-9]w | [0-9][0-9][0-9]w)
+    range=--since=${1%w}.weeks.ago
+    shift
+    ;;
+*..*)
+    range=$1
+    shift
+    ;;
+*)
+    range=$1..HEAD
+    shift
+    ;;
+esac
+exec "$dir/log-pretty" --by-scope $long "$range" "$@"

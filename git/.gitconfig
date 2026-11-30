@@ -29,8 +29,10 @@
     undo = resoft 1
 
     # log & show
-    l = !~/Dev/dotfiles-private/git/log-by-day
-    ll = !~/Dev/dotfiles-private/git/log-by-day --long
+    l = !~/Dev/dotfiles-private/git/log-pretty
+    ll = !~/Dev/dotfiles-private/git/log-pretty --long
+    recap = !~/Dev/dotfiles-private/git/recap
+    rc = recap
     lg = log --graph --oneline
     lga = log --graph --oneline --all
     sh = "!f() { r=; for n in \"${@:-0}\"; do case \"$n\" in [0-9]) r=\"$r HEAD~$n\" ;; *) r=\"$r $n\" ;; esac; done; git show $r; }; f"
