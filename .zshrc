@@ -46,9 +46,9 @@ alias g="git"
 alias gti="git"
 alias gl="git l"
 
-alias c="claude"
-alias ccon="claude --continue"
-alias cres="claude --resume"
+alias cla="claude"
+alias clac="claude --continue"
+alias clar="claude --resume"
 
 alias ap="ansible-playbook"
 
