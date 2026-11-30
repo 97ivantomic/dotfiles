@@ -13,43 +13,39 @@
     s = status
     d = diff
     ds = diff --staged
-    dds = diff develop --stat
 
     # branches
     b = branch
     sw = switch
     swc = switch -c
     bd = "!f() { [ -n \"$1\" ] || { echo \"usage: git bd <branch>\" >&2; return 1; }; git switch develop && git branch -D \"$1\"; }; f"
+    pd = "!f() { [ -n \"$1\" ] || { echo \"usage: git pd <branch>\" >&2; return 1; }; git push -d origin \"$1\"; }; f"
+    bdpd = "!f() { git bd \"$1\" && git pd \"$1\"; }; f"
 
     # restore & reset
     r = restore
     rs = restore --staged
-    rsd = reset --soft develop
-    undo = "!f() { git reset --soft HEAD~${1:-1}; }; f"
+    resoft = "!f() { [ -n \"$1\" ] || { echo \"usage: git resoft <branch|count>\" >&2; return 1; }; case \"$1\" in [0-9]) t=HEAD~$1 ;; *) t=\"$1\" ;; esac; git reset --soft \"$t\"; }; f"
+    undo = resoft 1
 
     # log & show
     l = !~/Dev/dotfiles-private/git/log-by-day
     ll = log
-    lll = log -p
-    lg = log --graph --oneline --decorate --abbrev-commit
-    lga = log --graph --oneline --decorate --abbrev-commit --all
-    sh = "!f() { r=; for n in \"${@:-0}\"; do r=\"$r HEAD~$n\"; done; git show $r; }; f"
-    shs = "!f() { r=; for n in \"${@:-0}\"; do r=\"$r HEAD~$n\"; done; git show --stat $r; }; f"
+    lg = log --graph --oneline
+    lga = log --graph --oneline --all
+    sh = "!f() { r=; for n in \"${@:-0}\"; do case \"$n\" in [0-9]) r=\"$r HEAD~$n\" ;; *) r=\"$r $n\" ;; esac; done; git show $r; }; f"
 
     # stage & commit
     a = add
     aa = add --all
-    cm = commit -m
-    amend = commit --amend --no-edit
-    c = commit -m wip
-    ca = !git add --all && git commit -m wip
-    cap = !git add --all && git commit -m wip && git push
+    c = "!f() { git commit -m \"${*:-wip}\"; }; f"
+    ca = "!f() { git add --all && git commit -m \"${*:-wip}\"; }; f"
+    cap = "!f() { git add --all && git commit -m \"${*:-wip}\" && git push; }; f"
 
     # remote
     pl = pull
     p = push
     pf = push --force-with-lease
-    pd = "!f() { [ -n \"$1\" ] || { echo \"usage: git pd <branch>\" >&2; return 1; }; git push -d origin \"$1\"; }; f"
     ship = "!f() { git switch \"$1\" && git merge develop && git push && git switch -; }; f"
 
 [diff]
