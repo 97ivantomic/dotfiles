@@ -18,8 +18,10 @@ if [ -t 1 ]; then
     isColored=1
     pager='less -FRX'
 fi
-# Records start with an RS (0x1e) byte because bodies span several lines.
-git log --color="$color" --author-date-order \
+# --format starts records with an RS (0x1e) byte because bodies span several lines.
+git -c color.decorate.HEAD=cyan -c color.decorate.branch=green -c color.decorate.remoteBranch=red \
+    -c color.decorate.tag=yellow -c color.decorate.stash=magenta \
+    log --color="$color" --author-date-order --decorate-refs-exclude='refs/remotes/*/HEAD' \
     --date='format:%Y-%m-%d %A %d %B' \
     --format='%x1e%ad%x09%h%x09%C(auto)%d%C(reset)%x09%s%x09%an%x09%b' "$@" |
 awk -F'\t' -v today="$(date +%F)" -v yesterday="$(date -v-1d +%F 2>/dev/null || date -d yesterday +%F)" \
