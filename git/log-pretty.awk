@@ -1,4 +1,5 @@
 # Groups log records by day, or by conventional commit scope when isGroupedByScope is set, and aligns columns within each group.
+# Prints one group without a header when isFlat is set.
 # Expects RS-separated records of tab-separated "date weekday day month abbreviated-month", hash, decoration, subject, author and body.
 # Prints author initials and body only when isLong is set, leaving initials out for userName.
 BEGIN {
@@ -17,7 +18,7 @@ NF < 5 {
 {
     parseSubject($4)
     split($1, date, " ")
-    if (!isGroupedByScope) {
+    if (!isGroupedByScope && !isFlat) {
         if (date[1] != day) {
             printDay()
             day = date[1]
@@ -91,7 +92,9 @@ function printGroup(header, count,    k, i, dateWidth, typeWidth, scopeWidth, au
     if (printed) {
         print ""
     }
-    print isGroupedByScope ? header : dim header reset
+    if (header != "") {
+        print isGroupedByScope ? header : dim header reset
+    }
     printed = 1
     dateWidth = 0
     typeWidth = 0

@@ -3,14 +3,17 @@
 # Options before the git log arguments:
 #   --long      adds each commit's body and the initials of authors other than user.name
 #   --by-scope  groups by conventional commit scope instead of day
+#   --flat      prints commits as one list without day headers
 # Colours and pages only when writing to a terminal.
 dir=$(dirname "$0")
 isLong=0
 isGroupedByScope=0
+isFlat=0
 while :; do
     case "$1" in
     --long) isLong=1 ;;
     --by-scope) isGroupedByScope=1 ;;
+    --flat) isFlat=1 ;;
     *) break ;;
     esac
     shift
@@ -32,6 +35,6 @@ git -c color.decorate.HEAD=cyan -c color.decorate.branch=green -c color.decorate
     --date='format:%Y-%m-%d %A %d %B %b' \
     --format='%x1e%ad%x09%h%x09%C(auto)%d%C(reset)%x09%s%x09%an%x09%b' "$@" |
 awk -F'\t' -v today="$(date +%F)" -v yesterday="$(date -v-1d +%F 2>/dev/null || date -d yesterday +%F)" \
-    -v isColored="$isColored" -v isLong="$isLong" -v isGroupedByScope="$isGroupedByScope" -v userName="$(git config user.name)" \
+    -v isColored="$isColored" -v isLong="$isLong" -v isGroupedByScope="$isGroupedByScope" -v isFlat="$isFlat" -v userName="$(git config user.name)" \
     -f "$dir/conventional-commits.awk" -f "$dir/format.awk" -f "$dir/log-pretty.awk" |
 $pager

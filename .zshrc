@@ -42,9 +42,9 @@ alias la="eza -la --git --icons --group-directories-first"
 alias lt="eza -T -L 2 -a --icons --git-ignore --ignore-glob=.git"
 alias -- -="cd -"
 
-alias g="git"
 alias gti="git"
 alias gl="git l"
+alias gs="git s"
 
 alias cla="claude"
 alias clac="claude --continue"
@@ -56,6 +56,15 @@ alias ap="ansible-playbook"
 o() {
   open "${@:-.}"
 }
+
+g() {
+  if [[ $# -gt 0 ]]; then
+    git "$@"
+    return
+  fi
+  git s
+}
+compdef g=git
 
 # https://github.com/ajeetdsouza/zoxide
 eval "$(zoxide init zsh)"

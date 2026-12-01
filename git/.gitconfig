@@ -10,7 +10,8 @@
 
 [alias]
     # status & diff
-    s = status
+    s = !~/Dev/dotfiles-private/git/summary
+    st = status
     d = diff
     ds = diff --staged
 
