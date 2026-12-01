@@ -18,7 +18,7 @@
     b = branch
     sw = switch
     swc = switch -c
-    bd = "!f() { [ -n \"$1\" ] || { echo \"usage: git bd <branch>\" >&2; return 1; }; git switch develop && git branch -D \"$1\"; }; f"
+    bd = "!f() { [ -n \"$1\" ] || { echo \"usage: git bd <branch>\" >&2; return 1; }; if [ \"$(git branch --show-current)\" = \"$1\" ]; then git switch develop || return 1; fi; git branch -D \"$1\"; }; f"
     pd = "!f() { [ -n \"$1\" ] || { echo \"usage: git pd <branch>\" >&2; return 1; }; git push -d origin \"$1\"; }; f"
     bdpd = "!f() { git bd \"$1\" && git pd \"$1\"; }; f"
 
