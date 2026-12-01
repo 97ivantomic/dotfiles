@@ -33,5 +33,5 @@ git -c color.decorate.HEAD=cyan -c color.decorate.branch=green -c color.decorate
     --format='%x1e%ad%x09%h%x09%C(auto)%d%C(reset)%x09%s%x09%an%x09%b' "$@" |
 awk -F'\t' -v today="$(date +%F)" -v yesterday="$(date -v-1d +%F 2>/dev/null || date -d yesterday +%F)" \
     -v isColored="$isColored" -v isLong="$isLong" -v isGroupedByScope="$isGroupedByScope" -v userName="$(git config user.name)" \
-    -f "$dir/conventional-commits.awk" -f "$dir/log-pretty.awk" |
+    -f "$dir/conventional-commits.awk" -f "$dir/format.awk" -f "$dir/log-pretty.awk" |
 $pager

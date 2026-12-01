@@ -4,10 +4,6 @@
 BEGIN {
     RS = sprintf("%c", 30)
     n = 0
-    # awk may count bytes rather than characters; these bytes continue a UTF-8 character.
-    for (i = 128; i < 192; i++) {
-        continuationBytes = continuationBytes sprintf("%c", i)
-    }
 }
 
 {
@@ -25,10 +21,7 @@ NF < 5 {
         if (date[1] != day) {
             printDay()
             day = date[1]
-            header = (day == today ? "Today" : day == yesterday ? "Yesterday" : date[2]) ", " (date[3] + 0) " " date[4]
-            if (substr(day, 1, 4) != substr(today, 1, 4)) {
-                header = header " " substr(day, 1, 4)
-            }
+            header = dayHeader(day, date[2], date[3], date[4])
         }
     }
     hashes[n] = $2
@@ -158,30 +151,6 @@ function firstChar(word,    end) {
         end++
     }
     return substr(word, 1, end)
-}
-
-function max(a, b) {
-    return a > b ? a : b
-}
-
-# Pads by characters rather than bytes, which printf counts.
-function pad(text, width) {
-    return sprintf("%s%*s", text, width - charCount(text), "")
-}
-
-function visibleWidth(text) {
-    gsub(esc "\\[[0-9;]*m", "", text)
-    return charCount(text)
-}
-
-function charCount(text,    i, count) {
-    count = 0
-    for (i = 1; i <= length(text); i++) {
-        if (!index(continuationBytes, substr(text, i, 1))) {
-            count++
-        }
-    }
-    return count
 }
 
 function printBody(text, indent,    lines, count, i) {
