@@ -10,7 +10,7 @@ theme = light:TokyoNight Day Medium,dark:Catppuccin Mocha
 minimum-contrast = 1.5
 
 macos-titlebar-style = tabs
-window-width = 128
+window-width = 127
 window-height = 50
 window-padding-x = 12
 window-padding-color = extend
