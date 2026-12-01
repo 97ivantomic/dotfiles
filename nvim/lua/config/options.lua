@@ -18,7 +18,7 @@ vim.opt.spelllang = { "en", "hr" }
 -- Display
 vim.opt.cursorline = false
 vim.opt.list = false
-vim.opt.colorcolumn = "120"
+vim.opt.colorcolumn = "121"
 
 -- Filetypes
 vim.filetype.add({
