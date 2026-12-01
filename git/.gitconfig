@@ -31,6 +31,7 @@
     # log & show
     l = !~/Dev/dotfiles-private/git/log-pretty
     ll = !~/Dev/dotfiles-private/git/log-pretty --long
+    rl = !~/Dev/dotfiles-private/git/reflog-pretty
     recap = !~/Dev/dotfiles-private/git/recap
     rc = recap
     lg = log --graph --oneline
