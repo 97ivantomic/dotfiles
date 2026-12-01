@@ -10,6 +10,7 @@ end
 -- LazyVim
 vim.g.root_spec = { ".git", "cwd" }
 vim.g.snacks_animate = false
+vim.g.trouble_lualine = false
 
 -- Editing
 vim.opt.timeoutlen = 100
