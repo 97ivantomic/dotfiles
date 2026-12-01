@@ -52,5 +52,10 @@ alias clar="claude --resume"
 
 alias ap="ansible-playbook"
 
+# functions
+o() {
+  open "${@:-.}"
+}
+
 # https://github.com/ajeetdsouza/zoxide
 eval "$(zoxide init zsh)"
