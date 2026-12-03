@@ -36,6 +36,12 @@ export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 # editor
 export VISUAL=nvim EDITOR=nvim
 
+# edit the command line in $VISUAL
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey '^X^E' edit-command-line
+bindkey -M vicmd '^X^E' edit-command-line
+
 # aliases
 alias vi="nvim"
 alias vim="nvim"
