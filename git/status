@@ -54,9 +54,11 @@ if [ -t 1 ]; then
     yellow=$(printf '\033[33m')
     reset=$(printf '\033[0m')
 fi
-changes=$(git status --porcelain)
+statusLines=$(git -c color.status="$statusColor" -c color.status.localBranch=normal \
+    -c color.status.remoteBranch=normal status -sb)
+entries=$(printf '%s\n' "$statusLines" | tail -n +2)
 changeSize=
-if [ -n "$changes" ]; then
+if [ -n "$entries" ]; then
     # Counts staged and unstaged changes to tracked files; untracked files are only listed below.
     changeSize=$(git diff HEAD --shortstat 2>/dev/null | awk '{
         for (i = 2; i <= NF; i++) {
@@ -70,8 +72,6 @@ if [ -n "$changes" ]; then
         printf "%d file%s, +%d -%d", $1, ($1 == 1 ? "" : "s"), added, removed
     }')
 fi
-statusLines=$(git -c color.status="$statusColor" -c color.status.localBranch=normal \
-    -c color.status.remoteBranch=normal status -sb)
 # The line is dim except for the distance from upstream; a deleted upstream and the operation in progress are yellow.
 branch=$(printf '%s\n' "$statusLines" | sed -n '1s/^## //p' |
     sed -e "s/ \\[gone\\]\$/ ${reset}${yellow}[gone]${reset}${dim}/" -e "s/ \\[\\(.*\\)\\]\$/ ${reset}[\\1]${dim}/")
@@ -87,9 +87,10 @@ if [ "$stashCount" -gt 0 ]; then
     heading="$heading; stash: $stashCount"
 fi
 echo "${dim}${heading}${reset}"
-printf '%s\n' "$statusLines" | tail -n +2 |
+if [ -z "$entries" ]; then
+    echo "(clean)"
+    exit
+fi
+printf '%s\n' "$entries" |
     awk -v isTree="$isTree" -v hasIcons="$hasIcons" -v stagedColor="$green" -v unstagedColor="$red" \
         -v dirColor="$dim" -v reset="$reset" -f "$dir/status.awk"
-if [ -z "$changes" ]; then
-    echo "(clean)"
-fi
