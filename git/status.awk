@@ -2,7 +2,8 @@
 # first appearance.
 # Expects "XY path" lines, with or without colour codes around XY.
 # The status of each entry goes in a gutter on the left. A renamed entry goes under the directory of its new path.
-# Puts dirColor on the directories of the tree, and in the list on the slashes of each path.
+# Puts dirColor on the directories of the tree, and in the list on slashes and on the directories a path shares with the
+# path above it.
 # When hasIcons is set, shows Nerd Font Octicons instead of status letters: one in stagedColor for a staged change and
 # one in unstagedColor for an unstaged change, or for an untracked or conflicted entry. The list has them in a staged
 # and an unstaged gutter column, leaving out a column no entry uses; the tree has no gutter and puts them after the
@@ -33,7 +34,7 @@ BEGIN {
     origin = ""
     arrow = index(path, " -> ")
     if (arrow) {
-        origin = substr(path, 1, arrow + 3)
+        origin = unquoted(substr(path, 1, arrow - 1))
         path = substr(path, arrow + 4)
     }
     path = unquoted(path)
@@ -42,24 +43,55 @@ BEGIN {
     if (sub(/\/$/, "", path)) {
         trailingSlash = "/"
     }
-    partCount = split(path, parts, "/")
-    parent = 0
-    name = parts[partCount] trailingSlash
     if (isTree) {
+        partCount = split(path, parts, "/")
+        parent = 0
         for (i = 1; i < partCount; i++) {
             parent = dirNode(parent, parts[i])
         }
+        entry = addChild(parent, (origin == "" ? "" : origin " -> ") parts[partCount] trailingSlash)
     } else {
-        name = path trailingSlash
-        gsub(/\//, dirColor "/" reset, name)
+        entry = ++nodeCount
+        paths[entry] = path
+        trailingSlashes[entry] = trailingSlash
+        origins[entry] = origin
     }
-    entry = addChild(parent, origin name)
     statuses[entry] = status
     setIcons(entry, code)
 }
 
 END {
-    printChildren(0, "")
+    if (isTree) {
+        printChildren(0, "")
+    } else {
+        printList()
+    }
+}
+
+# Prints the entries one per line.
+function printList(    entry, parts, partCount, shared, previousParts, previousPartCount, label, i) {
+    for (entry = 1; entry <= nodeCount; entry++) {
+        partCount = split(paths[entry], parts, "/")
+        shared = 0
+        while (shared < partCount - 1 && shared < previousPartCount - 1 &&
+               parts[shared + 1] == previousParts[shared + 1]) {
+            shared++
+        }
+        label = ""
+        for (i = 1; i < partCount; i++) {
+            label = label (i <= shared ? dirColor parts[i] "/" reset : parts[i] dirColor "/" reset)
+            previousParts[i] = parts[i]
+        }
+        previousPartCount = partCount
+        label = label parts[partCount]
+        if (trailingSlashes[entry] != "") {
+            label = label dirColor trailingSlashes[entry] reset
+        }
+        if (origins[entry] != "") {
+            label = origins[entry] " -> " label
+        }
+        print gutter(entry) label
+    }
 }
 
 # Prints the nodes below a node, one per line. A directory holding only another directory shares its line.
