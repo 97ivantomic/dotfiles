@@ -22,30 +22,29 @@ age() {
 dir=$(dirname "$0")
 # git runs aliases from the repository root; status paths should be relative to where the alias was called.
 cd "${GIT_PREFIX:-.}" || exit
-branchSuffix=
+operation=
 gitDir=$(git rev-parse --git-dir)
 if [ -d "$gitDir/rebase-merge" ] || [ -d "$gitDir/rebase-apply" ]; then
-    branchSuffix="; rebasing"
+    operation=rebasing
 elif [ -f "$gitDir/MERGE_HEAD" ]; then
-    branchSuffix="; merging"
+    operation=merging
 elif [ -f "$gitDir/CHERRY_PICK_HEAD" ]; then
-    branchSuffix="; cherry-picking"
+    operation=cherry-picking
 elif [ -f "$gitDir/REVERT_HEAD" ]; then
-    branchSuffix="; reverting"
+    operation=reverting
 elif [ -f "$gitDir/BISECT_LOG" ]; then
-    branchSuffix="; bisecting"
+    operation=bisecting
 fi
 stashCount=$(git stash list | wc -l | tr -d ' ')
-if [ "$stashCount" -gt 0 ]; then
-    branchSuffix="$branchSuffix; stash: $stashCount"
-fi
 # Capturing the output stops git from colouring, so force colour when the output is a terminal.
 statusColor=auto
 dim=
+yellow=
 reset=
 if [ -t 1 ]; then
     statusColor=always
     dim=$(printf '\033[2m')
+    yellow=$(printf '\033[33m')
     reset=$(printf '\033[0m')
 fi
 currentBranch=$(git branch --show-current)
@@ -93,8 +92,17 @@ if [ -n "$changes" ]; then
 fi
 statusLines=$(git -c color.status="$statusColor" -c color.status.localBranch=normal \
     -c color.status.remoteBranch=normal status -sb)
-branch=$(printf '%s\n' "$statusLines" | sed -n '1s/^## //p')
-echo "${dim}${statusHeading} · ${branch}${branchSuffix}${reset}"
+# The heading is dim except for the distance from upstream; a deleted upstream and the operation in progress are yellow.
+branch=$(printf '%s\n' "$statusLines" | sed -n '1s/^## //p' |
+    sed -e "s/ \\[gone\\]\$/ ${reset}${yellow}[gone]${reset}${dim}/" -e "s/ \\[\\(.*\\)\\]\$/ ${reset}[\\1]${dim}/")
+heading="${statusHeading} · ${branch}"
+if [ -n "$operation" ]; then
+    heading="$heading; ${reset}${yellow}${operation}${reset}${dim}"
+fi
+if [ "$stashCount" -gt 0 ]; then
+    heading="$heading; stash: $stashCount"
+fi
+echo "${dim}${heading}${reset}"
 printf '%s\n' "$statusLines" | tail -n +2 | awk -f "$dir/status-tree.awk"
 if [ -z "$changes" ]; then
     echo "(clean)"
