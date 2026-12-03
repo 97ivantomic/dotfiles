@@ -4,7 +4,8 @@
 
 [core]
     editor = nvim
-    pager = delta
+    # AppleInterfaceStyle is set only in dark mode.
+    pager = "delta --features \"$(defaults read -g AppleInterfaceStyle >/dev/null 2>&1 && echo moved-dark || echo moved-light)\""
     filemode = false
     autocrlf = false
 
@@ -72,7 +73,22 @@
     sort = -committerdate
 
 [interactive]
-    diffFilter = delta --color-only
+    diffFilter = "delta --color-only --features \"$(defaults read -g AppleInterfaceStyle >/dev/null 2>&1 && echo moved-dark || echo moved-light)\""
 
 [delta]
     navigate = true  # use n and N to move between diff sections
+
+# Left sides of map-styles are git's default color.diff.*Moved values.
+[delta "moved-light"]
+    map-styles = \
+        bold purple => normal "#e8dcf8", \
+        bold cyan => syntax "#cdeef2", \
+        bold blue => normal "#d8defb", \
+        bold yellow => syntax "#fff3c4"
+
+[delta "moved-dark"]
+    map-styles = \
+        bold purple => normal "#3b2447", \
+        bold cyan => syntax "#1d3b40", \
+        bold blue => normal "#26305a", \
+        bold yellow => syntax "#363223"
