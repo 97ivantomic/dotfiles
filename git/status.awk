@@ -1,8 +1,12 @@
-# Draws short status entries as a directory tree, keeping siblings in order of first appearance.
+# Lists short status entries by path, or when isTree is set draws them as a directory tree, keeping siblings in order of
+# first appearance.
 # Expects "XY path" lines, with or without colour codes around XY.
-# The status of each entry goes in a gutter left of the tree. A renamed entry goes under the directory of its new path.
-# When hasIcons is set, leaves out the gutter and follows each name with Nerd Font Octicons instead: one in stagedColor
-# for a staged change and one in unstagedColor for an unstaged change, or for an untracked or conflicted entry.
+# The status of each entry goes in a gutter on the left. A renamed entry goes under the directory of its new path.
+# Puts dirColor on the directories of the tree, and in the list on the slashes of each path.
+# When hasIcons is set, shows Nerd Font Octicons instead of status letters: one in stagedColor for a staged change and
+# one in unstagedColor for an unstaged change, or for an untracked or conflicted entry. The list has them in a staged
+# and an unstaged gutter column, leaving out a column no entry uses; the tree has no gutter and puts them after the
+# name.
 BEGIN {
     colorCode = sprintf("%c", 27) "\\[[0-9;]*m"
     # Node 0 is the root, which is not drawn.
@@ -40,10 +44,16 @@ BEGIN {
     }
     partCount = split(path, parts, "/")
     parent = 0
-    for (i = 1; i < partCount; i++) {
-        parent = dirNode(parent, parts[i])
+    name = parts[partCount] trailingSlash
+    if (isTree) {
+        for (i = 1; i < partCount; i++) {
+            parent = dirNode(parent, parts[i])
+        }
+    } else {
+        name = path trailingSlash
+        gsub(/\//, dirColor "/" reset, name)
     }
-    entry = addChild(parent, origin parts[partCount] trailingSlash)
+    entry = addChild(parent, origin name)
     statuses[entry] = status
     setIcons(entry, code)
 }
@@ -64,7 +74,7 @@ function printChildren(node, indent,    i, child, label) {
         if (!(child in statuses)) {
             label = dirColor label reset
         }
-        print (hasIcons ? indent label trailingIcons(child) : gutter(child) indent label)
+        print gutter(child) indent label (hasIcons && isTree ? trailingIcons(child) : "")
         printChildren(child, indent "    ")
     }
 }
@@ -83,8 +93,12 @@ function addChild(parent, label) {
     return nodeCount
 }
 
-# Returns the status of an entry, or blanks of the same width for a directory.
+# Returns the status letters or icon columns of an entry, or blanks of the same width for a directory; empty for a tree
+# with icons.
 function gutter(node) {
+    if (hasIcons) {
+        return isTree ? "" : iconColumns(node) " "
+    }
     return node in statuses ? statuses[node] : "   "
 }
 
@@ -93,22 +107,37 @@ function setIcons(entry, code,    staged, unstaged) {
     unstaged = substr(code, 2, 1)
     if (code == "??") {
         unstagedIcons[entry] = unstagedColor untrackedIcon reset
+        hasUnstaged = 1
         return
     }
     if (staged == "U" || unstaged == "U" || code == "AA" || code == "DD") {
         unstagedIcons[entry] = unstagedColor conflictIcon reset
+        hasUnstaged = 1
         return
     }
     if (staged != " ") {
         stagedIcons[entry] = stagedColor icon(staged) reset
+        hasStaged = 1
     }
     if (unstaged != " ") {
         unstagedIcons[entry] = unstagedColor icon(unstaged) reset
+        hasUnstaged = 1
     }
 }
 
 function icon(letter) {
     return letter in icons ? icons[letter] : letter
+}
+
+# Follows each icon with a space; an icon is drawn wider than its column and needs the room.
+function iconColumns(entry,    columns) {
+    if (hasStaged) {
+        columns = columns (entry in stagedIcons ? stagedIcons[entry] : " ") " "
+    }
+    if (hasUnstaged) {
+        columns = columns (entry in unstagedIcons ? unstagedIcons[entry] : " ") " "
+    }
+    return columns
 }
 
 # Returns the icons of an entry, staged first, each after a space; empty for a directory.
