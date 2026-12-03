@@ -25,6 +25,9 @@ HISTSIZE=5000
 SAVEHIST=5000
 setopt INC_APPEND_HISTORY_TIME HIST_IGNORE_DUPS HIST_IGNORE_SPACE EXTENDED_HISTORY
 
+# `r` re-runs a history entry without confirmation
+disable r
+
 # https://github.com/junegunn/fzf
 source <(fzf --zsh)
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
