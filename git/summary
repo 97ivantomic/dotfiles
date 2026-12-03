@@ -54,8 +54,19 @@ recentBranches=$(git for-each-ref --sort=-committerdate --format='%(refname:shor
 if [ -n "$recentBranches" ]; then
     echo "${dim}Recent branches${reset}"
     echo "$recentBranches" | while read -r name time; do
-        echo "$name ($(age "$time"))"
-    done
+        echo "$(age "$time") $name"
+    done | awk -v dim="$dim" -v reset="$reset" '{
+        ages[NR] = $1
+        names[NR] = $2
+        if (length($1) > ageWidth) {
+            ageWidth = length($1)
+        }
+    }
+    END {
+        for (i = 1; i <= NR; i++) {
+            printf "%s%*s%s %s\n", dim, ageWidth, ages[i], reset, names[i]
+        }
+    }'
     echo
 fi
 echo "${dim}Recent commits${reset}"
