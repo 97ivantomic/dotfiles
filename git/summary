@@ -1,6 +1,6 @@
 #!/bin/sh
-# Prints the three most recent other branches, the last five commits as one list, then the short status grouped by
-# directory. The status heading carries the size of uncommitted changes, the branch with its upstream, any operation in
+# Prints the three most recent other branches, the last five commits as one list, then the short status as a directory
+# tree. The status heading carries the size of uncommitted changes, the branch with its upstream, any operation in
 # progress and the stash count. Colours, and shows status letters as Nerd Font icons, only when writing to a terminal.
 if ! git rev-parse --git-dir >/dev/null 2>&1; then
     echo "not a git repository" >&2
@@ -110,8 +110,8 @@ if [ "$stashCount" -gt 0 ]; then
 fi
 echo "${dim}${heading}${reset}"
 printf '%s\n' "$statusLines" | tail -n +2 |
-    awk -v hasIcons="$hasIcons" -v stagedColor="$green" -v unstagedColor="$red" -v reset="$reset" \
-        -f "$dir/status-tree.awk"
+    awk -v hasIcons="$hasIcons" -v stagedColor="$green" -v unstagedColor="$red" -v dirColor="$dim" \
+        -v reset="$reset" -f "$dir/status-tree.awk"
 if [ -z "$changes" ]; then
     echo "(clean)"
 fi

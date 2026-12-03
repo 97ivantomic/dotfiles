@@ -1,12 +1,12 @@
-# Groups short status entries under their parent directory, keeping directories in order of first appearance.
+# Draws short status entries as a directory tree, keeping siblings in order of first appearance.
 # Expects "XY path" lines, with or without colour codes around XY.
-# A renamed entry goes under the directory of its new path.
-# When hasIcons is set, replaces the status letters with a staged and an unstaged column of Nerd Font Octicons, leaving
-# out a column no entry uses. Untracked and conflicted entries go in the unstaged column.
+# The status of each entry goes in a gutter left of the tree. A renamed entry goes under the directory of its new path.
+# When hasIcons is set, leaves out the gutter and follows each name with Nerd Font Octicons instead: one in stagedColor
+# for a staged change and one in unstagedColor for an unstaged change, or for an untracked or conflicted entry.
 BEGIN {
     colorCode = sprintf("%c", 27) "\\[[0-9;]*m"
-    dirCount = 0
-    entryCount = 0
+    # Node 0 is the root, which is not drawn.
+    nodeCount = 0
     # diff_modified, diff_added, diff_removed and diff_renamed; a type change counts as modified, a copy as added.
     icons["M"] = ""
     icons["T"] = ""
@@ -33,25 +33,59 @@ BEGIN {
         path = substr(path, arrow + 4)
     }
     path = unquoted(path)
-    dir = parentDir(path)
-    if (!(dir in dirEntryCounts)) {
-        dirs[++dirCount] = dir
+    # A directory entry ends in a slash, which stays on its name.
+    trailingSlash = ""
+    if (sub(/\/$/, "", path)) {
+        trailingSlash = "/"
     }
-    entryCount++
-    dirEntries[dir, ++dirEntryCounts[dir]] = entryCount
-    statuses[entryCount] = status
-    names[entryCount] = origin substr(path, length(dir) + 1)
-    setIcons(entryCount, code)
+    partCount = split(path, parts, "/")
+    parent = 0
+    for (i = 1; i < partCount; i++) {
+        parent = dirNode(parent, parts[i])
+    }
+    entry = addChild(parent, origin parts[partCount] trailingSlash)
+    statuses[entry] = status
+    setIcons(entry, code)
 }
 
 END {
-    for (i = 1; i <= dirCount; i++) {
-        print (dirs[i] == "" ? "./" : dirs[i])
-        for (j = 1; j <= dirEntryCounts[dirs[i]]; j++) {
-            entry = dirEntries[dirs[i], j]
-            print "  " (hasIcons ? iconColumns(entry) " " : statuses[entry]) names[entry]
+    printChildren(0, "")
+}
+
+# Prints the nodes below a node, one per line. A directory holding only another directory shares its line.
+function printChildren(node, indent,    i, child, label) {
+    for (i = 1; i <= childCounts[node]; i++) {
+        child = children[node, i]
+        label = labels[child]
+        while (childCounts[child] == 1 && childCounts[children[child, 1]] > 0) {
+            child = children[child, 1]
+            label = label labels[child]
         }
+        if (!(child in statuses)) {
+            label = dirColor label reset
+        }
+        print (hasIcons ? indent label trailingIcons(child) : gutter(child) indent label)
+        printChildren(child, indent "    ")
     }
+}
+
+function dirNode(parent, name) {
+    if (!((parent, name) in dirIds)) {
+        dirIds[parent, name] = addChild(parent, name "/")
+    }
+    return dirIds[parent, name]
+}
+
+function addChild(parent, label) {
+    nodeCount++
+    children[parent, ++childCounts[parent]] = nodeCount
+    labels[nodeCount] = label
+    return nodeCount
+}
+
+# Returns the status of an entry, or blanks of the same width for a directory.
+function gutter(node) {
+    return node in statuses ? statuses[node] : "   "
 }
 
 function setIcons(entry, code,    staged, unstaged) {
@@ -59,21 +93,17 @@ function setIcons(entry, code,    staged, unstaged) {
     unstaged = substr(code, 2, 1)
     if (code == "??") {
         unstagedIcons[entry] = unstagedColor untrackedIcon reset
-        hasUnstaged = 1
         return
     }
     if (staged == "U" || unstaged == "U" || code == "AA" || code == "DD") {
         unstagedIcons[entry] = unstagedColor conflictIcon reset
-        hasUnstaged = 1
         return
     }
     if (staged != " ") {
         stagedIcons[entry] = stagedColor icon(staged) reset
-        hasStaged = 1
     }
     if (unstaged != " ") {
         unstagedIcons[entry] = unstagedColor icon(unstaged) reset
-        hasUnstaged = 1
     }
 }
 
@@ -81,15 +111,15 @@ function icon(letter) {
     return letter in icons ? icons[letter] : letter
 }
 
-# Follows each icon with a space; an icon is drawn wider than its column and needs the room.
-function iconColumns(entry,    columns) {
-    if (hasStaged) {
-        columns = columns (entry in stagedIcons ? stagedIcons[entry] : " ") " "
+# Returns the icons of an entry, staged first, each after a space; empty for a directory.
+function trailingIcons(entry,    trailing) {
+    if (entry in stagedIcons) {
+        trailing = trailing " " stagedIcons[entry]
     }
-    if (hasUnstaged) {
-        columns = columns (entry in unstagedIcons ? unstagedIcons[entry] : " ") " "
+    if (entry in unstagedIcons) {
+        trailing = trailing " " unstagedIcons[entry]
     }
-    return columns
+    return trailing
 }
 
 function unquoted(path) {
@@ -97,14 +127,4 @@ function unquoted(path) {
         return path
     }
     return substr(path, 2, length(path) - 2)
-}
-
-# Returns the path up to its last slash, ignoring the trailing slash of a directory entry; empty when there is none.
-function parentDir(path,    parent) {
-    parent = path
-    sub(/\/$/, "", parent)
-    if (!match(parent, /.*\//)) {
-        return ""
-    }
-    return substr(parent, 1, RLENGTH)
 }
