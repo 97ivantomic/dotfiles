@@ -1,0 +1,15 @@
+#!/bin/sh
+# Prints the conventional commit types and scopes used in the log, each with its commit count; arguments go to git log.
+# Colours and pages only when writing to a terminal.
+dir=$(dirname "$0")
+# git runs aliases from the repository root; paths in arguments are relative to where the alias was called.
+cd "${GIT_PREFIX:-.}" || exit
+isColored=0
+pager=cat
+if [ -t 1 ]; then
+    isColored=1
+    pager='less -FRX'
+fi
+git log --format=%s "$@" |
+awk -v isColored="$isColored" -f "$dir/conventional-commits.awk" -f "$dir/conventions.awk" |
+$pager
