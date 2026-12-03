@@ -1,17 +1,14 @@
 #!/bin/sh
-# Prints the three most recent other branches, the last five commits as one list, then the short status, as a
-# directory tree when given --tree. The status heading carries the size of uncommitted changes, the branch with its
-# upstream, any operation in progress and the stash count. Colours, and shows status letters as Nerd Font icons, only
-# when writing to a terminal.
+# Prints the three most recent other branches, the last five commits as one list, then the status, as a directory
+# tree when given --tree. Colours only when writing to a terminal.
 if ! git rev-parse --git-dir >/dev/null 2>&1; then
     echo "not a git repository" >&2
     exit 1
 fi
 
-isTree=0
 for arg in "$@"; do
     case "$arg" in
-    --tree) isTree=1 ;;
+    --tree) ;;
     *)
         echo "usage: summary [--tree]" >&2
         exit 1
@@ -32,37 +29,10 @@ age() {
 }
 
 dir=$(dirname "$0")
-# git runs aliases from the repository root; status paths should be relative to where the alias was called.
-cd "${GIT_PREFIX:-.}" || exit
-operation=
-gitDir=$(git rev-parse --git-dir)
-if [ -d "$gitDir/rebase-merge" ] || [ -d "$gitDir/rebase-apply" ]; then
-    operation=rebasing
-elif [ -f "$gitDir/MERGE_HEAD" ]; then
-    operation=merging
-elif [ -f "$gitDir/CHERRY_PICK_HEAD" ]; then
-    operation=cherry-picking
-elif [ -f "$gitDir/REVERT_HEAD" ]; then
-    operation=reverting
-elif [ -f "$gitDir/BISECT_LOG" ]; then
-    operation=bisecting
-fi
-stashCount=$(git stash list | wc -l | tr -d ' ')
-# Capturing the output stops git from colouring, so force colour when the output is a terminal.
-statusColor=auto
-hasIcons=0
 dim=
-red=
-green=
-yellow=
 reset=
 if [ -t 1 ]; then
-    statusColor=always
-    hasIcons=1
     dim=$(printf '\033[2m')
-    red=$(printf '\033[31m')
-    green=$(printf '\033[32m')
-    yellow=$(printf '\033[33m')
     reset=$(printf '\033[0m')
 fi
 currentBranch=$(git branch --show-current)
@@ -89,41 +59,4 @@ fi
 echo "${dim}Recent commits${reset}"
 git l --flat -n 5
 echo
-changes=$(git status --porcelain)
-statusHeading=Status
-if [ -n "$changes" ]; then
-    # Counts staged and unstaged changes to tracked files; untracked files are only listed below.
-    changeSize=$(git diff HEAD --shortstat 2>/dev/null | awk '{
-        for (i = 2; i <= NF; i++) {
-            if ($i ~ /^insertion/) {
-                added = $(i - 1)
-            }
-            if ($i ~ /^deletion/) {
-                removed = $(i - 1)
-            }
-        }
-        printf "%d file%s, +%d -%d", $1, ($1 == 1 ? "" : "s"), added, removed
-    }')
-    if [ -n "$changeSize" ]; then
-        statusHeading="Status ($changeSize)"
-    fi
-fi
-statusLines=$(git -c color.status="$statusColor" -c color.status.localBranch=normal \
-    -c color.status.remoteBranch=normal status -sb)
-# The heading is dim except for the distance from upstream; a deleted upstream and the operation in progress are yellow.
-branch=$(printf '%s\n' "$statusLines" | sed -n '1s/^## //p' |
-    sed -e "s/ \\[gone\\]\$/ ${reset}${yellow}[gone]${reset}${dim}/" -e "s/ \\[\\(.*\\)\\]\$/ ${reset}[\\1]${dim}/")
-heading="${statusHeading} · ${branch}"
-if [ -n "$operation" ]; then
-    heading="$heading; ${reset}${yellow}${operation}${reset}${dim}"
-fi
-if [ "$stashCount" -gt 0 ]; then
-    heading="$heading; stash: $stashCount"
-fi
-echo "${dim}${heading}${reset}"
-printf '%s\n' "$statusLines" | tail -n +2 |
-    awk -v isTree="$isTree" -v hasIcons="$hasIcons" -v stagedColor="$green" -v unstagedColor="$red" \
-        -v dirColor="$dim" -v reset="$reset" -f "$dir/status.awk"
-if [ -z "$changes" ]; then
-    echo "(clean)"
-fi
+exec "$dir/status" --titled "$@"

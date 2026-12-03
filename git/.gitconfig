@@ -11,8 +11,9 @@
 
 [alias]
     # status & diff
-    s = !~/Dev/dotfiles-private/git/summary
-    st = !~/Dev/dotfiles-private/git/summary --tree
+    s = !~/Dev/dotfiles-private/git/status
+    ss = !~/Dev/dotfiles-private/git/summary
+    st = !~/Dev/dotfiles-private/git/status --tree
     d = diff
     ds = diff --staged
 
