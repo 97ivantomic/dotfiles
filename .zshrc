@@ -56,6 +56,7 @@ alias -- -="cd -"
 alias gti="git"
 alias gl="git l"
 alias gs="git s"
+alias gd="git d"
 
 alias cla="claude"
 alias clac="claude --continue"
