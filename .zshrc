@@ -46,6 +46,7 @@ bindkey -M vicmd '^X^E' edit-command-line
 alias v="nvim"
 alias vi="nvim"
 alias vim="nvim"
+alias vv='nvim -c "lua require(\"persistence\").load()"'
 
 alias l="eza -a --icons --group-directories-first"
 alias la="eza -la --git --icons --group-directories-first"
