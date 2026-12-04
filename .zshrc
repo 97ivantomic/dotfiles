@@ -43,6 +43,7 @@ bindkey '^X^E' edit-command-line
 bindkey -M vicmd '^X^E' edit-command-line
 
 # aliases
+alias v="nvim"
 alias vi="nvim"
 alias vim="nvim"
 
