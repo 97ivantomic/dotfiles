@@ -45,7 +45,17 @@ return {
           explorer = {
             hidden = true,
             ignored = true,
-            exclude = { "node_modules", ".git", ".DS_Store" },
+            exclude = {
+              "node_modules",
+              ".git",
+              ".DS_Store",
+              ".ansible",
+              ".idea",
+              ".mypy_cache",
+              ".ruff_cache",
+              ".venv",
+              "__pycache__",
+            },
             auto_close = false,
             follow_file = true,
             jump = { close = false },
