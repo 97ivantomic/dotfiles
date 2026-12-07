@@ -44,7 +44,8 @@ return {
 
           explorer = {
             hidden = true,
-            ignored = false,
+            ignored = true,
+            exclude = { "node_modules", ".git", ".DS_Store" },
             auto_close = false,
             follow_file = true,
             jump = { close = false },
