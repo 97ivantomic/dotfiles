@@ -21,6 +21,7 @@
     b = branch
     sw = switch
     swc = switch -c
+    rb = rebase
     wt = worktree
     bd = "!f() { [ -n \"$1\" ] || { echo \"usage: git bd <branch>\" >&2; return 1; }; case \"$1\" in develop | main | master) echo \"refusing to delete $1\" >&2; return 1 ;; esac; if [ \"$(git branch --show-current)\" = \"$1\" ]; then git switch develop || return 1; fi; git branch -D \"$1\"; }; f"
     pd = "!f() { [ -n \"$1\" ] || { echo \"usage: git pd <branch>\" >&2; return 1; }; case \"$1\" in develop | main | master) echo \"refusing to delete $1\" >&2; return 1 ;; esac; git push -d origin \"$1\"; }; f"
