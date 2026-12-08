@@ -1,0 +1,43 @@
+#!/bin/sh
+# Prints branches with their last commit date in aligned columns; arguments go to git branch.
+# Marks branches merged into develop, main or master (whichever exists first) and branches whose upstream is gone.
+# Colours and pages only when writing to a terminal.
+color=never
+pager=cat
+if [ -t 1 ]; then
+    color=always
+    pager='less -FRX'
+fi
+base=
+for name in develop main master; do
+    if git show-ref -q --verify "refs/heads/$name"; then
+        base=$name
+        break
+    fi
+done
+merged=
+if [ -n "$base" ]; then
+    merged=$(git branch --merged "$base" --format='%(refname:short)' | tr '\n' ' ')
+fi
+tab=$(printf '\t')
+# Symbolic refs such as origin/HEAD print as empty lines.
+git -c color.branch="$color" branch \
+    --format="%(if)%(symref)%(then)%(else)%(HEAD) %(refname:short)$tab%(upstream:track)$tab%(color:dim)%(committerdate:relative)%(color:reset)%(end)" \
+    "$@" |
+awk -F'\t' -v OFS='\t' -v merged=" $merged" '
+    $0 == "" {
+        next
+    }
+    {
+        name = substr($1, 3)
+        reason = ""
+        if (name != "develop" && name != "main" && name != "master" && index(merged, " " name " ")) {
+            reason = "merged"
+        }
+        if ($2 == "[gone]") {
+            reason = reason == "" ? "upstream gone" : reason ", upstream gone"
+        }
+        print $1, $3, reason
+    }' |
+column -t -s "$tab" |
+$pager
