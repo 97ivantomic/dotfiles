@@ -19,7 +19,7 @@
 
     # branches
     b = branch
-    sw = switch
+    sw = "!f() { : git switch ; git switch \"${@:--}\"; }; f"
     swc = switch -c
     rb = rebase
     wt = worktree
