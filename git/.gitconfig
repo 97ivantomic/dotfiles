@@ -37,6 +37,7 @@
     rs = restore --staged
     resoft = "!f() { [ -n \"$1\" ] || { echo \"usage: git resoft <branch|count>\" >&2; return 1; }; case \"$1\" in [0-9]) t=HEAD~$1 ;; *) t=\"$1\" ;; esac; git reset --soft \"$t\"; }; f"
     undo = resoft 1
+    rehard = "!f() { [ -n \"$1\" ] || { echo \"usage: git rehard <commit|branch>\" >&2; return 1; }; b=$(git branch --show-current); case \"$b\" in main | master) echo \"refusing to hard reset $b\" >&2; return 1 ;; esac; git reset --hard \"$1\"; }; f"
 
     # log & show
     l = !~/Dev/dotfiles-private/git/log-pretty
