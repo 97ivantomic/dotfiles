@@ -1,0 +1,36 @@
+#!/bin/sh
+# Prints stashes with their index, age, branch and message in aligned columns; arguments go to git stash list.
+# Dims messages that git generated from the base commit's subject.
+# Colours and pages only when writing to a terminal.
+isColored=0
+pager=cat
+if [ -t 1 ]; then
+    isColored=1
+    pager='less -FRX'
+fi
+tab=$(printf '\t')
+# Reflog subjects are "WIP on <branch>: <hash> <subject>" without a message and "On <branch>: <message>" with one.
+git stash list --format='%gd%x09%cr%x09%gs' "$@" |
+awk -F'\t' -v OFS='\t' -v isColored="$isColored" '
+    BEGIN {
+        esc = sprintf("%c", 27)
+        dim = isColored ? esc "[2m" : ""
+        reset = isColored ? esc "[0m" : ""
+    }
+    {
+        index_ = $1
+        gsub(/^stash@\{|\}$/, "", index_)
+        subject = $3
+        isGenerated = subject ~ /^WIP on /
+        sub(/^(WIP on|On) /, "", subject)
+        separator = index(subject, ": ")
+        branch = substr(subject, 1, separator - 1)
+        message = substr(subject, separator + 2)
+        if (isGenerated) {
+            sub(/^[0-9a-f]+ /, "", message)
+            message = dim message reset
+        }
+        print index_, dim $2 reset, branch, message
+    }' |
+column -t -s "$tab" |
+$pager

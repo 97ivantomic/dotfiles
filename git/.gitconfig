@@ -28,6 +28,10 @@
     pd = "!f() { [ -n \"$1\" ] || { echo \"usage: git pd <branch>\" >&2; return 1; }; case \"$1\" in develop | main | master) echo \"refusing to delete $1\" >&2; return 1 ;; esac; git push -d origin \"$1\"; }; f"
     bdpd = "!f() { git bd \"$1\" && git pd \"$1\"; }; f"
 
+    # stashes
+    z = stash
+    zl = !~/Dev/dotfiles-private/git/stashes
+
     # restore & reset
     r = restore
     rs = restore --staged
