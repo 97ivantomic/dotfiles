@@ -78,5 +78,12 @@ g() {
 }
 compdef g=git
 
+# Tab completion for git aliases that run shell commands: zsh can't see which git command they wrap, so it would
+# offer filenames. It completes `git <name>` with a function named _git-<name> when one exists.
+_git-sw() { _git-switch }
+_git-bd() { __git_branch_names }
+_git-bdpd() { __git_branch_names }
+_git-pd() { __git_remote_branch_names_noprefix }
+
 # https://github.com/ajeetdsouza/zoxide
 eval "$(zoxide init zsh)"
