@@ -1,0 +1,23 @@
+#!/bin/sh
+# Sets custom menu shortcuts
+
+set -eu
+
+# Menu paths start with and are separated by ESC; bare titles also match
+# same-named items in other menus, like Excel's Edit > Fill > Left
+esc=$(printf '\033')
+window="${esc}Window"
+resize="$window${esc}Move & Resize"
+
+defaults write -g NSUserKeyEquivalents -dict-add \
+  "$window${esc}Center" "~^c" \
+  "$window${esc}Fill" "~^f" \
+  "$resize${esc}Left & Right" "~^s" \
+  "$resize${esc}Left" "~^h" \
+  "$resize${esc}Right" "~^l" \
+  "$resize${esc}Return to Previous Size" "~^u"
+
+# Lists the global shortcuts under App Shortcuts in System Settings
+if ! defaults read com.apple.universalaccess com.apple.custommenu.apps 2>/dev/null | grep -q NSGlobalDomain; then
+  defaults write com.apple.universalaccess com.apple.custommenu.apps -array-add "NSGlobalDomain"
+fi
