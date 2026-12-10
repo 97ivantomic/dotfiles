@@ -24,9 +24,10 @@
     swc = switch -c
     rb = rebase
     wt = worktree
-    bd = "!f() { [ -n \"$1\" ] || { echo \"usage: git bd <branch>\" >&2; return 1; }; case \"$1\" in develop | main | master) echo \"refusing to delete $1\" >&2; return 1 ;; esac; if [ \"$(git branch --show-current)\" = \"$1\" ]; then git switch develop || return 1; fi; git branch -D \"$1\"; }; f"
-    pd = "!f() { [ -n \"$1\" ] || { echo \"usage: git pd <branch>\" >&2; return 1; }; case \"$1\" in develop | main | master) echo \"refusing to delete $1\" >&2; return 1 ;; esac; git push -d origin \"$1\"; }; f"
-    bdpd = "!f() { git bd \"$1\" && git pd \"$1\"; }; f"
+    bd = "!f() { b=${1:-$(git branch --show-current)}; [ -n \"$b\" ] || { echo \"usage: git bd [branch]\" >&2; return 1; }; case \"$b\" in develop | main | master) echo \"refusing to delete $b\" >&2; return 1 ;; esac; if [ \"$(git branch --show-current)\" = \"$b\" ]; then git switch develop || return 1; fi; git branch -D \"$b\"; }; f"
+    pd = "!f() { b=${1:-$(git branch --show-current)}; [ -n \"$b\" ] || { echo \"usage: git pd [branch]\" >&2; return 1; }; case \"$b\" in develop | main | master) echo \"refusing to delete $b\" >&2; return 1 ;; esac; git push -d origin \"$b\"; }; f"
+    # Reads the current branch before bd switches away from it.
+    bdpd = "!f() { b=${1:-$(git branch --show-current)}; [ -n \"$b\" ] || { echo \"usage: git bdpd [branch]\" >&2; return 1; }; git bd \"$b\" && git pd \"$b\"; }; f"
 
     # stashes
     z = stash
