@@ -22,3 +22,4 @@ shell-integration-features = no-cursor
 macos-option-as-alt = left
 mouse-hide-while-typing = true
 
+unfocused-split-opacity = 1
