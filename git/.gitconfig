@@ -65,7 +65,7 @@
     pl = pull
     p = push
     pf = "!f() { b=$(git branch --show-current); case \"$b\" in main | master) echo \"refusing to force push $b\" >&2; return 1 ;; esac; git push --force-with-lease \"$@\"; }; f"
-    ship = "!f() { [ -n \"$1\" ] || { echo \"usage: git ship <branch>\" >&2; return 1; }; git switch \"$1\" && git merge develop && git push && git switch -; }; f"
+    ship = "!f() { [ -n \"$1\" ] || { echo \"usage: git ship <branch>\" >&2; return 1; }; b=$(git branch --show-current); [ -n \"$b\" ] || { echo \"not on a branch\" >&2; return 1; }; [ \"$b\" != \"$1\" ] || { echo \"already on $1\" >&2; return 1; }; git switch \"$1\" && git merge \"$b\" && git push && git switch -; }; f"
 
 [diff]
     algorithm = histogram
