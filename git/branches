@@ -8,13 +8,7 @@ if [ -t 1 ]; then
     color=always
     pager='less -FRX'
 fi
-base=
-for name in develop main master; do
-    if git show-ref -q --verify "refs/heads/$name"; then
-        base=$name
-        break
-    fi
-done
+base=$(git base 2>/dev/null)
 merged=
 if [ -n "$base" ]; then
     merged=$(git branch --merged "$base" --format='%(refname:short)' | tr '\n' ' ')

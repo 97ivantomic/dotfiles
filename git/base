@@ -1,0 +1,10 @@
+#!/bin/sh
+# Prints the first of develop, main and master that exists as a local branch.
+for name in develop main master; do
+    if git show-ref -q --verify "refs/heads/$name"; then
+        echo "$name"
+        exit 0
+    fi
+done
+echo "no develop, main or master branch" >&2
+exit 1
