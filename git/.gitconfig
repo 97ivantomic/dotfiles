@@ -25,7 +25,7 @@
     swc = switch -c
     rb = rebase
     wt = worktree
-    bd = "!f() { b=${1:-$(git branch --show-current)}; [ -n \"$b\" ] || { echo \"usage: git bd [branch]\" >&2; return 1; }; case \"$b\" in develop | main | master) echo \"refusing to delete $b\" >&2; return 1 ;; esac; if [ \"$(git branch --show-current)\" = \"$b\" ]; then git switch develop || return 1; fi; git branch -D \"$b\"; }; f"
+    bd = "!f() { b=${1:-$(git branch --show-current)}; [ -n \"$b\" ] || { echo \"usage: git bd [branch]\" >&2; return 1; }; case \"$b\" in develop | main | master) echo \"refusing to delete $b\" >&2; return 1 ;; esac; if [ \"$(git branch --show-current)\" = \"$b\" ]; then t=$(git base) && git switch \"$t\" || return 1; fi; git branch -D \"$b\"; }; f"
     pd = "!f() { b=${1:-$(git branch --show-current)}; [ -n \"$b\" ] || { echo \"usage: git pd [branch]\" >&2; return 1; }; case \"$b\" in develop | main | master) echo \"refusing to delete $b\" >&2; return 1 ;; esac; git push -d origin \"$b\"; }; f"
     # Reads the current branch before bd switches away from it.
     bdpd = "!f() { b=${1:-$(git branch --show-current)}; [ -n \"$b\" ] || { echo \"usage: git bdpd [branch]\" >&2; return 1; }; git bd \"$b\" && git pd \"$b\"; }; f"
