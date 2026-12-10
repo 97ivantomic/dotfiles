@@ -5,6 +5,7 @@
 BEGIN {
     RS = sprintf("%c", 30)
     n = 0
+    commitCount = 0
 }
 
 {
@@ -25,6 +26,7 @@ NF < 5 {
             header = dayHeader(day, date[2], date[3], date[4])
         }
     }
+    indexes[n] = commitCount++
     hashes[n] = $2
     dates[n] = date[3] " " date[5] (substr(date[1], 1, 4) != substr(today, 1, 4) ? " " substr(date[1], 1, 4) : "")
     decorations[n] = isGroupedByScope ? "" : $3
@@ -84,8 +86,8 @@ function sortStrings(items, count,    i, j, item) {
     }
 }
 
-# Prints the commits listed in members; shows dates instead of hashes and leaves out scopes when grouped by scope.
-function printGroup(header, count,    k, i, dateWidth, typeWidth, scopeWidth, authorWidth, prefix) {
+# Prints the commits listed in members, each after its position in the log; shows dates instead of hashes and leaves out scopes when grouped by scope.
+function printGroup(header, count,    k, i, indexWidth, dateWidth, typeWidth, scopeWidth, authorWidth, prefix) {
     if (!count) {
         return
     }
@@ -96,12 +98,15 @@ function printGroup(header, count,    k, i, dateWidth, typeWidth, scopeWidth, au
         print isGroupedByScope ? header : dim header reset
     }
     printed = 1
+    # Keeps columns aligned between groups for the first hundred commits.
+    indexWidth = 2
     dateWidth = 0
     typeWidth = 0
     scopeWidth = 0
     authorWidth = 0
     for (k = 0; k < count; k++) {
         i = members[k]
+        indexWidth = max(indexWidth, length(indexes[i]))
         if (isGroupedByScope) {
             dateWidth = max(dateWidth, charCount(dates[i]))
         }
@@ -113,7 +118,8 @@ function printGroup(header, count,    k, i, dateWidth, typeWidth, scopeWidth, au
     }
     for (k = 0; k < count; k++) {
         i = members[k]
-        prefix = isGroupedByScope ? "  " dim pad(dates[i], dateWidth) reset "  " : dim hashes[i] reset " "
+        prefix = dim sprintf("%*s", indexWidth, indexes[i]) reset " "
+        prefix = isGroupedByScope ? "  " prefix " " dim pad(dates[i], dateWidth) reset "  " : prefix dim hashes[i] reset " "
         if (authorWidth) {
             prefix = prefix dim pad(authors[i], authorWidth) reset "  "
         }
