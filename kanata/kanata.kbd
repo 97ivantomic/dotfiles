@@ -9,7 +9,23 @@
   ;; Turns into Ctrl as soon as another key is pressed, so fast Ctrl shortcuts
   ;; don't type Esc
   escctl (tap-hold-press 175 200 esc lctl)
+
+  ;; Stays Cmd for other keys
+  arrows (multi rmet (layer-while-held arrows))
+
+  ;; Hide the held Cmd but keep other modifiers
+  left (unmod (rmet) left)
+  down (unmod (rmet) down)
+  up (unmod (rmet) up)
+  right (unmod (rmet) rght)
 )
 
 (deflayermap (base)
-  caps @escctl)
+  caps @escctl
+  rmet @arrows)
+
+(deflayermap (arrows)
+  h @left
+  j @down
+  k @up
+  l @right)
