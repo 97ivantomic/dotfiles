@@ -92,6 +92,7 @@
 
 [delta]
     navigate = true  # use n and N to move between diff sections
+    tabs = 4
 
 # Left sides of map-styles are git's default color.diff.*Moved values.
 [delta "moved-light"]
