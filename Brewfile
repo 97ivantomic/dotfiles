@@ -38,6 +38,7 @@ brew "sqlcmd"
 # system
 brew "kanata", pin: true
 cask "ghostty"
+cask "hammerspoon"
 cask "karabiner-elements"
 cask "surfshark"
 
