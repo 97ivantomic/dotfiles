@@ -1,5 +1,6 @@
 (defcfg
   process-unmapped-keys yes
+  concurrent-tap-hold yes
   macos-dev-names-include ("Apple Internal Keyboard / Trackpad")
 )
 
@@ -18,7 +19,12 @@
   down (unmod (rmet) down)
   up (unmod (rmet) up)
   right (unmod (rmet) rght)
+
+  capsword (caps-word-toggle 5000)
 )
+
+(defchordsv2
+  (lsft rsft) @capsword 30 first-release (arrows))
 
 (deflayermap (base)
   caps @escctl
