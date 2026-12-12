@@ -28,17 +28,17 @@ awk -F'\t' -v OFS='\t' -v merged=" $merged" -v dim="$dim" -v reset="$reset" '
     }
     {
         name = $3
-        reason = ""
+        labels = ""
         if (name != "develop" && name != "main" && name != "master" && index(merged, " " name " ")) {
-            reason = "merged"
+            labels = "merged"
         }
         if ($5 == "refs/heads" && $6 == "") {
-            reason = reason == "" ? "no upstream" : reason ", no upstream"
+            labels = labels == "" ? "no upstream" : labels ", no upstream"
         }
         if ($4 == "[gone]") {
-            reason = reason == "" ? "upstream gone" : reason ", upstream gone"
+            labels = labels == "" ? "upstream gone" : labels ", upstream gone"
         }
-        print $1, name ($2 == "*" ? " *" : ""), (reason == "" ? "" : dim reason reset)
+        print $1, name ($2 == "*" ? " *" : ""), (labels == "" ? "" : dim labels reset)
     }' |
 awk -v now="$(date +%s)" -v dim="$dim" -v reset="$reset" -f "$dir/age.awk" |
 column -t -s "$tab" |
