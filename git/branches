@@ -22,7 +22,7 @@ tab=$(printf '\t')
 git branch \
     --format="%(if)%(symref)%(then)%(else)%(committerdate:unix)$tab%(HEAD)$tab%(refname:short)$tab%(upstream:track)$tab%(refname:rstrip=-2)$tab%(upstream)%(end)" \
     "$@" |
-awk -F'\t' -v OFS='\t' -v merged=" $merged" '
+awk -F'\t' -v OFS='\t' -v merged=" $merged" -v dim="$dim" -v reset="$reset" '
     $0 == "" {
         next
     }
@@ -38,7 +38,7 @@ awk -F'\t' -v OFS='\t' -v merged=" $merged" '
         if ($4 == "[gone]") {
             reason = reason == "" ? "upstream gone" : reason ", upstream gone"
         }
-        print $1, name ($2 == "*" ? " *" : ""), reason
+        print $1, name ($2 == "*" ? " *" : ""), (reason == "" ? "" : dim reason reset)
     }' |
 awk -v now="$(date +%s)" -v dim="$dim" -v reset="$reset" -f "$dir/age.awk" |
 column -t -s "$tab" |
