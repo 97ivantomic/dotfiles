@@ -96,6 +96,15 @@
                         "description": "Hyper: open apps",
                         "manipulators": [
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            { "is_built_in_keyboard": true },
+                                            { "product_id": 24926, "vendor_id": 7504 }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "j",
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
@@ -104,6 +113,15 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            { "is_built_in_keyboard": true },
+                                            { "product_id": 24926, "vendor_id": 7504 }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "k",
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
@@ -112,6 +130,15 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            { "is_built_in_keyboard": true },
+                                            { "product_id": 24926, "vendor_id": 7504 }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "h",
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
@@ -120,6 +147,15 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            { "is_built_in_keyboard": true },
+                                            { "product_id": 24926, "vendor_id": 7504 }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "o",
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
@@ -128,6 +164,15 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            { "is_built_in_keyboard": true },
+                                            { "product_id": 24926, "vendor_id": 7504 }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "p",
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
@@ -136,6 +181,15 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            { "is_built_in_keyboard": true },
+                                            { "product_id": 24926, "vendor_id": 7504 }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "l",
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
@@ -144,6 +198,15 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            { "is_built_in_keyboard": true },
+                                            { "product_id": 24926, "vendor_id": 7504 }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "semicolon",
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
@@ -152,6 +215,15 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            { "is_built_in_keyboard": true },
+                                            { "product_id": 24926, "vendor_id": 7504 }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "e",
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
@@ -160,6 +232,15 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            { "is_built_in_keyboard": true },
+                                            { "product_id": 24926, "vendor_id": 7504 }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "n",
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
@@ -168,6 +249,15 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            { "is_built_in_keyboard": true },
+                                            { "product_id": 24926, "vendor_id": 7504 }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "c",
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
@@ -176,6 +266,15 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            { "is_built_in_keyboard": true },
+                                            { "product_id": 24926, "vendor_id": 7504 }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "v",
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
@@ -184,6 +283,15 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            { "is_built_in_keyboard": true },
+                                            { "product_id": 24926, "vendor_id": 7504 }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "comma",
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
@@ -192,6 +300,15 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            { "is_built_in_keyboard": true },
+                                            { "product_id": 24926, "vendor_id": 7504 }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "f",
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
@@ -200,6 +317,15 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            { "is_built_in_keyboard": true },
+                                            { "product_id": 24926, "vendor_id": 7504 }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "t",
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
@@ -208,6 +334,15 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            { "is_built_in_keyboard": true },
+                                            { "product_id": 24926, "vendor_id": 7504 }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "m",
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
@@ -216,6 +351,15 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            { "is_built_in_keyboard": true },
+                                            { "product_id": 24926, "vendor_id": 7504 }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "s",
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
@@ -224,6 +368,15 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            { "is_built_in_keyboard": true },
+                                            { "product_id": 24926, "vendor_id": 7504 }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "d",
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
@@ -232,6 +385,15 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            { "is_built_in_keyboard": true },
+                                            { "product_id": 24926, "vendor_id": 7504 }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "g",
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
@@ -240,6 +402,15 @@
                                 "type": "basic"
                             },
                             {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            { "is_built_in_keyboard": true },
+                                            { "product_id": 24926, "vendor_id": 7504 }
+                                        ],
+                                        "type": "device_if"
+                                    }
+                                ],
                                 "from": {
                                     "key_code": "r",
                                     "modifiers": { "mandatory": ["command", "control", "option", "shift"] }
@@ -331,7 +502,7 @@
                         "product_id": 24926,
                         "vendor_id": 7504
                     },
-                    "ignore": true
+                    "ignore": false
                 }
             ],
             "name": "Default profile",
