@@ -11,6 +11,11 @@
   ;; don't type Esc
   escctl (tap-hold-press 175 200 esc lctl)
 
+  ;; Turns into Hyper only after another key is pressed and released, so fast
+  ;; typing doesn't trigger it
+  hyper (tap-hold-release 175 280 tab (multi lsft lmet lctl lalt)
+    (require-prior-idle 150))
+
   ;; Stays Cmd for other keys
   arrows (multi rmet (layer-while-held arrows))
 
@@ -28,6 +33,7 @@
 
 (deflayermap (base)
   caps @escctl
+  tab @hyper
   rmet @arrows)
 
 (deflayermap (arrows)
