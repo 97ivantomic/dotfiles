@@ -7,8 +7,8 @@
 (defsrc)
 
 (defhands
-  (left q w e r t a s d f g z x c v b)
-  (right y u i o p h j k l ; n m , . /))
+  (left grv 1 2 3 4 5 tab q w e r t caps a s d f g lsft z x c v b lctl)
+  (right 6 7 8 9 0 - = bspc y u i o p [ ] \ h j k l ; ' ret n m , . / rsft))
 
 ;; Holds only after a key on the other hand or a thumb key is pressed and
 ;; released. Keys on the same hand don't decide, so modifiers on one hand can
