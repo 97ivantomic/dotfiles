@@ -18,7 +18,7 @@
     ds = diff --staged
 
     # branches
-    b = branch
+    b = "!f() { : git branch ; if [ $# -eq 0 ]; then git bb; else git branch \"$@\"; fi; }; f"
     bb = !~/Dev/dotfiles-private/git/branches
     base = !~/Dev/dotfiles-private/git/base
     sw = "!f() { : git switch ; git switch \"${@:--}\"; }; f"
