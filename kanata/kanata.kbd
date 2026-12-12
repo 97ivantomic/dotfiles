@@ -58,6 +58,7 @@
 
 (deflayermap (base)
   caps @escctl
+  lctl caps
   tab @hyper
   rmet @arrows
   a @a
