@@ -1,12 +1,15 @@
 #!/bin/sh
-# Prints branches with their last commit date in aligned columns; arguments go to git branch.
+# Prints branches after the time since their last commit in aligned columns; arguments go to git branch.
 # Marks branches merged into develop, main or master (whichever exists first), local branches without an upstream
 # and branches whose upstream is gone.
 # Colours and pages only when writing to a terminal.
-color=never
+dir=$(dirname "$0")
+dim=
+reset=
 pager=cat
 if [ -t 1 ]; then
-    color=always
+    dim=$(printf '\033[2m')
+    reset=$(printf '\033[0m')
     pager='less -FRX'
 fi
 base=$(git base 2>/dev/null)
@@ -16,26 +19,27 @@ if [ -n "$base" ]; then
 fi
 tab=$(printf '\t')
 # Symbolic refs such as origin/HEAD print as empty lines.
-git -c color.branch="$color" branch \
-    --format="%(if)%(symref)%(then)%(else)%(HEAD) %(refname:short)$tab%(upstream:track)$tab%(color:dim)%(committerdate:relative)%(color:reset)$tab%(refname:rstrip=-2)$tab%(upstream)%(end)" \
+git branch \
+    --format="%(if)%(symref)%(then)%(else)%(committerdate:unix)$tab%(HEAD)$tab%(refname:short)$tab%(upstream:track)$tab%(refname:rstrip=-2)$tab%(upstream)%(end)" \
     "$@" |
 awk -F'\t' -v OFS='\t' -v merged=" $merged" '
     $0 == "" {
         next
     }
     {
-        name = substr($1, 3)
+        name = $3
         reason = ""
         if (name != "develop" && name != "main" && name != "master" && index(merged, " " name " ")) {
             reason = "merged"
         }
-        if ($4 == "refs/heads" && $5 == "") {
+        if ($5 == "refs/heads" && $6 == "") {
             reason = reason == "" ? "no upstream" : reason ", no upstream"
         }
-        if ($2 == "[gone]") {
+        if ($4 == "[gone]") {
             reason = reason == "" ? "upstream gone" : reason ", upstream gone"
         }
-        print $1, $3, reason
+        print $1, name ($2 == "*" ? " *" : ""), reason
     }' |
+awk -v now="$(date +%s)" -v dim="$dim" -v reset="$reset" -f "$dir/age.awk" |
 column -t -s "$tab" |
 $pager
