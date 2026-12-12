@@ -51,6 +51,11 @@
   right (unmod (rmet) rght)
 
   capsword (caps-word-toggle 5000)
+
+  ;; macOS turns Fn+Delete and Fn+arrows into forward delete, Home, End and
+  ;; Page Up/Down only for its own keyboard, not the virtual one. Fn stays held
+  ;; so Globe shortcuts still work.
+  fn (multi fn (layer-while-held fn))
 )
 
 (defchordsv2
@@ -61,6 +66,7 @@
   lctl caps
   tab @hyper
   rmet @arrows
+  fn @fn
   a @a
   s @s
   d @d
@@ -75,3 +81,10 @@
   j @down
   k @up
   l @right)
+
+(deflayermap (fn)
+  bspc del
+  left home
+  right end
+  up pgup
+  down pgdn)
