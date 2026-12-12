@@ -87,4 +87,18 @@
   left home
   right end
   up pgup
-  down pgdn)
+  down pgdn
+
+  ;; The virtual keyboard sends plain F-keys, so the media icons are mapped here
+  f1 brdn
+  f2 brup
+  f3 mctl
+  f4 sls
+  f5 dtn
+  f6 dnd
+  f7 prev
+  f8 pp
+  f9 next
+  f10 mute
+  f11 vold
+  f12 volu)
