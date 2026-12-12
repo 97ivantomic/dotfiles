@@ -15,6 +15,7 @@ link .tmux.conf ~/.tmux.conf
 link git/.gitconfig ~/.gitconfig
 link nvim ~/.config/nvim
 link ghostty ~/.config/ghostty
+link kanata ~/.config/kanata
 link lazygit/config.yml ~/Library/Application\ Support/lazygit/config.yml
 link claude/settings.json ~/.claude/settings.json
 link claude/statusline-command.sh ~/.claude/statusline-command.sh

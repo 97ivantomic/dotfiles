@@ -1,0 +1,43 @@
+#!/bin/sh
+# Installs the Karabiner virtual keyboard driver and starts its daemon and
+# kanata at boot. Safe to rerun.
+set -eu
+repo=$(cd "$(dirname "$0")/.." && pwd)
+
+# Kanata 1.12 only works with this driver version
+driver_version=6.2.0
+driver_sha256=9e8c46239f0748161241e42444857901224e5c82f5b58a1731df4c70bf0736a8
+driver_pkg=Karabiner-DriverKit-VirtualHIDDevice-$driver_version.pkg
+driver_url=https://github.com/pqrs-org/Karabiner-DriverKit-VirtualHIDDevice/releases/download/v$driver_version/$driver_pkg
+manager=/Applications/.Karabiner-VirtualHIDDevice-Manager.app
+
+main() {
+  install_driver
+  load_daemon org.pqrs.Karabiner-VirtualHIDDevice-Daemon
+  load_daemon dev.kanata.kanata
+  echo "Allow $(readlink -f "$(brew --prefix kanata)/bin/kanata") in Privacy & Security > Input Monitoring and Accessibility"
+}
+
+install_driver() {
+  installed=$(defaults read "$manager/Contents/Info.plist" CFBundleShortVersionString 2>/dev/null || true)
+  if [ "$installed" = "$driver_version" ]; then
+    return
+  fi
+
+  dir=$(mktemp -d)
+  trap 'rm -rf "$dir"' EXIT
+  curl -fsSL -o "$dir/$driver_pkg" "$driver_url"
+  echo "$driver_sha256  $dir/$driver_pkg" | shasum -a 256 -c -
+  sudo installer -pkg "$dir/$driver_pkg" -target /
+  sudo "$manager/Contents/MacOS/Karabiner-VirtualHIDDevice-Manager" forceActivate
+  echo "Approve the driver in System Settings > General > Login Items & Extensions > Driver Extensions"
+}
+
+load_daemon() {
+  plist=/Library/LaunchDaemons/$1.plist
+  sudo install -m 644 -o root -g wheel "$repo/kanata/$1.plist" "$plist"
+  sudo launchctl bootout "system/$1" 2>/dev/null || true
+  sudo launchctl bootstrap system "$plist"
+}
+
+main "$@"

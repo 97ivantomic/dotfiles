@@ -1,0 +1,15 @@
+(defcfg
+  process-unmapped-keys yes
+  macos-dev-names-include ("Apple Internal Keyboard / Trackpad")
+)
+
+(defsrc)
+
+(defalias
+  ;; Turns into Ctrl as soon as another key is pressed, so fast Ctrl shortcuts
+  ;; don't type Esc
+  escctl (tap-hold-press 175 200 esc lctl)
+)
+
+(deflayermap (base)
+  caps @escctl)

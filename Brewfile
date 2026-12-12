@@ -36,6 +36,7 @@ brew "pkgconf"
 brew "sqlcmd"
 
 # system
+brew "kanata", pin: true
 cask "ghostty"
 cask "karabiner-elements"
 cask "surfshark"
