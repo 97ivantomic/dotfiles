@@ -16,18 +16,6 @@ for arg in "$@"; do
     esac
 done
 
-# Prints the time since a Unix timestamp in minutes, hours or days, e.g. "5m", "3h", "2d".
-age() {
-    minutes=$((($(date +%s) - $1) / 60))
-    if [ "$minutes" -lt 60 ]; then
-        echo "${minutes}m"
-    elif [ "$minutes" -lt 1440 ]; then
-        echo "$((minutes / 60))h"
-    else
-        echo "$((minutes / 1440))d"
-    fi
-}
-
 dir=$(dirname "$0")
 dim=
 reset=
@@ -36,24 +24,13 @@ if [ -t 1 ]; then
     reset=$(printf '\033[0m')
 fi
 currentBranch=$(git branch --show-current)
-recentBranches=$(git for-each-ref --sort=-committerdate --format='%(refname:short) %(committerdate:unix)' refs/heads |
-    awk -v current="$currentBranch" '$1 != current' | head -3)
+recentBranches=$(git for-each-ref --sort=-committerdate --format='%(committerdate:unix)%09%(refname:short)' refs/heads |
+    awk -F'\t' -v current="$currentBranch" '$2 != current' | head -3)
 if [ -n "$recentBranches" ]; then
     echo "${dim}Recent branches${reset}"
-    echo "$recentBranches" | while read -r name time; do
-        echo "$(age "$time") $name"
-    done | awk -v dim="$dim" -v reset="$reset" '{
-        ages[NR] = $1
-        names[NR] = $2
-        if (length($1) > ageWidth) {
-            ageWidth = length($1)
-        }
-    }
-    END {
-        for (i = 1; i <= NR; i++) {
-            printf "%s%*s%s %s\n", dim, ageWidth, ages[i], reset, names[i]
-        }
-    }'
+    echo "$recentBranches" |
+        awk -v now="$(date +%s)" -v dim="$dim" -v reset="$reset" -f "$dir/age.awk" |
+        tr '\t' ' '
     echo
 fi
 echo "${dim}Recent commits${reset}"
