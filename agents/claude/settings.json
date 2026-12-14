@@ -3,8 +3,6 @@
   "permissions": {
     "allow": [
       "WebSearch",
-      "Bash(jq *)",
-      "Bash(mkdir *)",
       "mcp__cloudflare-docs__search_cloudflare_documentation",
       "mcp__figma-desktop__get_design_context",
       "mcp__figma-desktop__get_metadata",
@@ -24,15 +22,7 @@
     ],
     "deny": [
       "Bash(git push*)",
-      "Bash(rm -rf*)",
-      "Bash(rm -fr*)",
-      "Bash(rm -Rf*)",
-      "Bash(rm -fR*)",
       "Read(**/.env)",
-      "Read(**/.env.local)",
-      "Read(**/.env.prod*)",
-      "Read(**/vault.yml)",
-      "Read(**/group_vars/production/**)",
       "Read(**/hosts_production)",
       "Read(**/.env.*)",
       "Read(~/.aws/**)",
@@ -43,56 +33,22 @@
       "Read(~/.ssh/**)"
     ],
     "ask": [
+      "Bash(rm *)",
       "Bash(ansible-playbook *)",
-      "Bash(./build_push.sh*)",
       "Bash(docker push *)",
       "Bash(ssh *)",
       "Bash(git reset --hard*)",
-      "Bash(git clean -f*)",
+      "Bash(git clean *)",
+      "Bash(git restore *)",
       "Bash(git branch -D *)",
-      "mcp__notion__notion-calendar-cancel-events",
-      "mcp__notion__notion-calendar-create-events",
-      "mcp__notion__notion-calendar-update-events",
-      "mcp__notion__notion-complete-mcp-setup",
-      "mcp__notion__notion-convert-page-to-skill",
-      "mcp__notion__notion-convert-to-meetings-database",
-      "mcp__notion__notion-create-attachment",
-      "mcp__notion__notion-create-comment",
-      "mcp__notion__notion-create-database",
-      "mcp__notion__notion-create-file-upload",
-      "mcp__notion__notion-create-folder",
-      "mcp__notion__notion-create-meeting-note",
-      "mcp__notion__notion-create-pages",
-      "mcp__notion__notion-create-suggested-edit",
-      "mcp__notion__notion-create-view",
-      "mcp__notion__notion-delete-comment",
-      "mcp__notion__notion-delete-databases",
-      "mcp__notion__notion-delete-pages",
-      "mcp__notion__notion-duplicate-page",
-      "mcp__notion__notion-link-meeting-note-to-calendar-event",
-      "mcp__notion__notion-move-pages",
-      "mcp__notion__notion-resolve-suggested-edit",
-      "mcp__notion__notion-restore-pages",
-      "mcp__notion__notion-restore-version",
-      "mcp__notion__notion-send-message-to-session",
-      "mcp__notion__notion-set-comment-reaction",
-      "mcp__notion__notion-set-discussion-resolved",
-      "mcp__notion__notion-spawn-session",
-      "mcp__notion__notion-stop-session",
-      "mcp__notion__notion-update-comment",
-      "mcp__notion__notion-update-data-source",
-      "mcp__notion__notion-update-folder",
-      "mcp__notion__notion-update-page",
-      "mcp__notion__notion-update-page-favorites",
-      "mcp__notion__notion-update-sidebar-tabs",
-      "mcp__notion__notion-update-skill-settings",
-      "mcp__notion__notion-upload-skill"
+      "mcp__notion__*"
     ],
     "defaultMode": "auto"
   },
   "attribution": {
     "commit": "",
-    "pr": ""
+    "pr": "",
+    "sessionUrl": false
   },
   "statusLine": {
     "type": "command",
@@ -101,8 +57,10 @@
   },
   "sandbox": {
     "enabled": true,
-    "autoAllowBashIfSandboxed": false
+    "autoAllowBashIfSandboxed": false,
+    "failIfUnavailable": true
   },
+  "model": "opus",
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "medium"
