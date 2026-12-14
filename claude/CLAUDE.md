@@ -57,7 +57,6 @@ Only mention what the module itself knows, not the code around it:
   angle (the behavior it adds, the problem it fixes, the mechanism) instead of
   rewording the same idea. If several scopes fit, list them too.
 - Keep each commit to one logical change; propose splitting unrelated changes.
-- Never push.
 - Stage only files you changed; never commit -a.
 - Prefer short branch names.
 - Scope git commands that print file contents (`diff`, `show`, `log -p`, `grep`,

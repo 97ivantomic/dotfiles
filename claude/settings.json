@@ -23,8 +23,7 @@
       "mcp__sentry__search_issues"
     ],
     "deny": [
-      "Bash(git push *main*)",
-      "Bash(git push *master*)",
+      "Bash(git push*)",
       "Bash(rm -rf*)",
       "Bash(rm -fr*)",
       "Bash(rm -Rf*)",
@@ -48,9 +47,6 @@
       "Bash(./build_push.sh*)",
       "Bash(docker push *)",
       "Bash(ssh *)",
-      "Bash(git push *--force*)",
-      "Bash(git push -f*)",
-      "Bash(git push * -f*)",
       "Bash(git reset --hard*)",
       "Bash(git clean -f*)",
       "Bash(git branch -D *)",
