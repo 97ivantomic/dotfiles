@@ -1,6 +1,6 @@
 -- Nvim sets 'background' from the terminal's colors and updates it when the terminal's theme changes
 local function apply_colorscheme()
-  local name = vim.o.background == "light" and "tokyonight-day" or "catppuccin-mocha"
+  local name = vim.o.background == "light" and "flexoki-light" or "flexoki-dark"
   if vim.g.colors_name == name then
     return
   end
@@ -87,4 +87,5 @@ return {
       },
     },
   },
+  { "kepano/flexoki-neovim", name = "flexoki", lazy = true },
 }
