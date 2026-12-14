@@ -45,6 +45,7 @@
       "Bash(rm *)",
       "Bash(ansible-playbook *)",
       "Bash(docker push *)",
+      "Bash(security *)",
       "Bash(ssh *)",
       "Bash(git reset --hard*)",
       "Bash(git clean *)",
