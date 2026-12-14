@@ -6,7 +6,7 @@ adjust-cell-height = 30%
 font-feature = ss01
 font-feature = ss02
 
-theme = light:TokyoNight Day Medium,dark:Catppuccin Mocha
+theme = light:Flexoki Light Medium,dark:Flexoki Dark
 minimum-contrast = 1.5
 
 macos-titlebar-style = tabs
