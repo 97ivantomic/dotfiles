@@ -1,0 +1,37 @@
+approval_policy = "on-request"
+approvals_reviewer = "user"
+default_permissions = "development"
+web_search = "indexed"
+
+[shell_environment_policy]
+inherit = "core"
+
+[permissions.development]
+extends = ":workspace"
+
+[permissions.development.filesystem]
+# Keep workspace access and the platform files needed to run common tools.
+":root" = "deny"
+":minimal" = "read"
+":slash_tmp" = "deny"
+
+[permissions.development.filesystem.":workspace_roots"]
+"**/hosts_production" = "deny"
+
+"**/.env" = "deny"
+"**/.env.*" = "deny"
+
+[permissions.development.network]
+enabled = false
+
+[tui]
+theme = "catppuccin-mocha"
+status_line_use_colors = false
+status_line = [
+    "model-with-reasoning",
+    "context-used",
+    "five-hour-limit",
+    "weekly-limit",
+    "permissions",
+    "approval-mode",
+]

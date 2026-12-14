@@ -8,6 +8,13 @@ link() {
   ln -sfn "$repo/$1" "$2"
 }
 
+copy_if_missing() {
+  mkdir -p "$(dirname "$2")"
+  if [ ! -e "$2" ] && [ ! -L "$2" ]; then
+    cp "$repo/$1" "$2"
+  fi
+}
+
 link .zshrc ~/.zshrc
 link .zprofile ~/.zprofile
 link .ideavimrc ~/.ideavimrc
@@ -21,3 +28,5 @@ link lazygit/config.yml ~/Library/Application\ Support/lazygit/config.yml
 link claude/settings.json ~/.claude/settings.json
 link claude/statusline-command.sh ~/.claude/statusline-command.sh
 link claude/CLAUDE.md ~/.claude/CLAUDE.md
+link codex/rules/safety.rules ~/.codex/rules/safety.rules
+copy_if_missing codex/config.toml.example ~/.codex/config.toml
