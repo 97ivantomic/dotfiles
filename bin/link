@@ -27,11 +27,13 @@ link kanata ~/.config/kanata
 link lazygit/config.yml ~/Library/Application\ Support/lazygit/config.yml
 link agents/claude/settings.json ~/.claude/settings.json
 link agents/claude/statusline-command.sh ~/.claude/statusline-command.sh
-link agents/claude/CLAUDE.md ~/.claude/CLAUDE.md
+link agents/AGENTS.md ~/.claude/CLAUDE.md
+link agents/AGENTS.md ~/.codex/AGENTS.md
 for skill in "$repo"/agents/skills/*; do
   [ -f "$skill/SKILL.md" ] || continue
   name=${skill##*/}
   link "agents/skills/$name" ~/.claude/skills/"$name"
+  link "agents/skills/$name" ~/.agents/skills/"$name"
 done
 link agents/codex/rules/safety.rules ~/.codex/rules/safety.rules
 copy_if_missing agents/codex/config.toml.example ~/.codex/config.toml

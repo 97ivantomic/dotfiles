@@ -1,4 +1,4 @@
-# Claude
+# Agent instructions
 
 ## Responses
 
