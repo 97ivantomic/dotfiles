@@ -28,5 +28,6 @@ link lazygit/config.yml ~/Library/Application\ Support/lazygit/config.yml
 link agents/claude/settings.json ~/.claude/settings.json
 link agents/claude/statusline-command.sh ~/.claude/statusline-command.sh
 link agents/claude/CLAUDE.md ~/.claude/CLAUDE.md
+link agents/skills/commit ~/.claude/skills/commit
 link agents/codex/rules/safety.rules ~/.codex/rules/safety.rules
 copy_if_missing agents/codex/config.toml.example ~/.codex/config.toml
