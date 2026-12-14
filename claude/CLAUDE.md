@@ -82,7 +82,6 @@ Only mention what the module itself knows, not the code around it:
 - Add a body only when the why isn't obvious from the subject and diff (a
   workaround, a rejected alternative, a bug cause the diff doesn't show, an
   external constraint). One or two sentences.
-- Don't add a Co-Authored-By trailer.
 
 ### History
 
