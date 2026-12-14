@@ -30,7 +30,10 @@
       "Read(~/.docker/config.json)",
       "Read(~/.npmrc)",
       "Read(~/.netrc)",
-      "Read(~/.ssh/**)"
+      "Read(~/.ssh/**)",
+      "Read(~/OneDrive/**)",
+      "Read(~/Library/CloudStorage/**)",
+      "Read(~/Library/Mobile Documents/**)"
     ],
     "ask": [
       "Bash(rm *)",
