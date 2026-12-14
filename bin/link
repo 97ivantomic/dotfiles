@@ -15,8 +15,8 @@ copy_if_missing() {
   fi
 }
 
-link .zshrc ~/.zshrc
-link .zprofile ~/.zprofile
+link zsh/.zshrc ~/.zshrc
+link zsh/.zprofile ~/.zprofile
 link .ideavimrc ~/.ideavimrc
 link .tmux.conf ~/.tmux.conf
 link git/.gitconfig ~/.gitconfig
