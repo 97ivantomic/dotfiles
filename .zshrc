@@ -62,6 +62,10 @@ alias cla="claude"
 alias clac="claude --continue"
 alias clar="claude --resume"
 
+alias cod="codex"
+alias codc="codex resume --last"
+alias codr="codex resume"
+
 alias ap="ansible-playbook"
 
 # functions
