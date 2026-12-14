@@ -2,61 +2,54 @@
 
 ## Responses
 
-- When listing options, number them and say which one you'd pick.
-- When I ask a question, answer it; don't edit files until I say so.
-- I often run commands, commit or finish steps in my terminal without telling
-  you. Before saying something is still waiting on me, check what you can (git
-  log, git status, the files). If the check shows it's done, don't mention it.
-  If you can't check it, say so in one line instead of saying it's pending.
+- Don't edit files in response to a question unless I explicitly ask.
+- When listing options, number them and mark the one you'd pick.
+- I often finish steps independently. Check the current state before telling
+  me what's left. Skip completed steps and flag anything you can't verify.
 
 ## Code
 
 ### Style
 
-- Don't name booleans like actions: `isCameraShown`, not `showCamera`.
+- Name booleans as predicates: `isCameraShown`, not `showCamera`.
 - Handle guard cases with early returns instead of nesting the main logic.
-- Brace `if` bodies and put `return` on its own line, not `if (...) return`.
-- Put private functions below public ones, in classes and modules.
-- Comment only what the code can't say (why, constraints); never restate it.
-- Wrap Markdown files at 120 characters, except where a line can't break (URLs,
-  tables, code blocks).
+- Brace `if` bodies and put `return` on its own line.
+- Put private functions below public ones.
+- Wrap Markdown at 120 characters, except for URLs, tables and code blocks.
 
-### Comments, names and messages
+### Comments and messages
 
-Only mention what the module itself knows, not the code around it:
-
-- Describe the condition, not what causes it: "sending may already have
+- Use comments to explain intent and constraints. Don't restate the code.
+- Limit comments, names and messages to what the module itself knows.
+- Describe the condition without assuming its cause: "sending may already have
   finished", not "the send task may already have run".
 - Describe what the module does, not who uses it or why: "fails while a watch
   process is running", not "refuses to deploy while the dev server is running".
 
-### Making changes
+## Making changes
 
 - Don't run builds in dev — a watch process is usually running.
 - Don't run lint or formatters if a pre-commit hook already runs them.
-- When changing copy on a multilingual site, update it in every language.
+- When changing localized copy, update it in every supported language.
 - Don't refactor or reformat code the change doesn't need.
-- Make the change easy, then make the easy change: when a change would be
-  awkward, first propose refactor commits that make it simple.
+- If a change would be awkward, first propose a separate refactoring commit
+  to simplify it.
 
 ## Tests
 
+- Reproduce bugs with a failing test before fixing them.
 - Order tests by execution path: simplest failure first, happy path last.
-- Before fixing a bug, write a test that fails because of it.
 - Name tests by intent, not the specific input: "rejects a code that is too
   short", not "rejects a 5-letter code".
-- A test asserts only what its name says; to check more, rename it or add
-  another.
+- Assert only what the test name promises. Split unrelated assertions
+  into separate tests.
 
 ## Git
 
-- Don't commit until I approve a message.
 - Prefer short branch names.
-- Scope git commands that print file contents (`diff`, `show`, `log -p`, `grep`,
-  ...) to the paths you're working on. The sandbox hides some committed files
-  from the working tree, but git still reads their committed contents.
-
-### History
-
-- Before rewriting history, check the current branch and recent commits and
-  abort if they're unexpected; use full hashes and branch names, never `HEAD~n`.
+- Only commit after I approve the commit message.
+- Scope git commands that print file contents to relevant paths. Git can
+  expose committed files hidden by the sandbox.
+- Before rewriting history, verify the current branch and recent commits.
+  Stop if either is unexpected.
+- Use full commit hashes and branch names when rewriting history. Never use `HEAD~n`.
