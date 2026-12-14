@@ -25,8 +25,8 @@ link ghostty ~/.config/ghostty
 link hammerspoon ~/.hammerspoon
 link kanata ~/.config/kanata
 link lazygit/config.yml ~/Library/Application\ Support/lazygit/config.yml
-link claude/settings.json ~/.claude/settings.json
-link claude/statusline-command.sh ~/.claude/statusline-command.sh
-link claude/CLAUDE.md ~/.claude/CLAUDE.md
-link codex/rules/safety.rules ~/.codex/rules/safety.rules
-copy_if_missing codex/config.toml.example ~/.codex/config.toml
+link agents/claude/settings.json ~/.claude/settings.json
+link agents/claude/statusline-command.sh ~/.claude/statusline-command.sh
+link agents/claude/CLAUDE.md ~/.claude/CLAUDE.md
+link agents/codex/rules/safety.rules ~/.codex/rules/safety.rules
+copy_if_missing agents/codex/config.toml.example ~/.codex/config.toml
