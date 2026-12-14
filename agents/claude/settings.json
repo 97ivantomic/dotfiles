@@ -31,6 +31,7 @@
       "Read(~/.npmrc)",
       "Read(~/.netrc)",
       "Read(~/.ssh/**)",
+      "Read(~/.zsh_history)",
       "Read(~/OneDrive/**)",
       "Read(~/Library/CloudStorage/**)",
       "Read(~/Library/Mobile Documents/**)",
