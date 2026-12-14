@@ -33,7 +33,12 @@
       "Read(~/.ssh/**)",
       "Read(~/OneDrive/**)",
       "Read(~/Library/CloudStorage/**)",
-      "Read(~/Library/Mobile Documents/**)"
+      "Read(~/Library/Mobile Documents/**)",
+      "Read(~/Library/Mail/**)",
+      "Read(~/Library/Messages/**)",
+      "Read(~/Library/Safari/**)",
+      "Read(~/Library/Application Support/Google/Chrome/**)",
+      "Read(~/Pictures/**)"
     ],
     "ask": [
       "Bash(rm *)",
