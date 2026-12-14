@@ -60,9 +60,3 @@ Only mention what the module itself knows, not the code around it:
 
 - Before rewriting history, check the current branch and recent commits and
   abort if they're unexpected; use full hashes and branch names, never `HEAD~n`.
-
-## Handoffs
-
-- Include only what a fresh session can't get from the repo, git log or
-  CLAUDE.md.
-- Prefix the file name with today's date: `YYYY-MM-DD-<topic>.md`.
